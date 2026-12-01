@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day03: Lesson = {
+  day: 3,
+  slug: "self-introduction",
+  title: bi("မိမိကိုယ်ကို မိတ်ဆက်ခြင်း", "Introducing Yourself"),
+  subtitle: bi("နာမည်၊ နိုင်ငံနှင့် အလုပ်ကို ပြောပြခြင်း", "Share your name, nationality, and job"),
+  icon: "UserRound",
+  estimatedMinutes: 16,
+  objective: bi(
+    "နာမည်၊ နိုင်ငံနှင့် အလုပ်အတတ်ကို ပြောပြနိုင်ပြီး အခြားသူကို မိတ်ဆက်ခိုင်းနိုင်လာမည်။",
+    "State your name, nationality, and job, and ask others to introduce themselves.",
+  ),
+  vocabulary: [
+    v("d03-v01", "我", "wǒ", "ကျွန်တော် / ကျွန်မ", "ဝေါ", "I / me", "pronoun"),
+    v("d03-v02", "你", "nǐ", "မင်း / နင်", "နီ", "you", "pronoun"),
+    v("d03-v03", "他", "tā", "သူ (ထီး)", "ထာ", "he / him", "pronoun"),
+    v("d03-v04", "她", "tā", "သူ (မ)", "ထာ", "she / her", "pronoun"),
+    v("d03-v05", "叫", "jiào", "ခေါ်သည်", "ကျောင်", "to be called", "verb"),
+    v("d03-v06", "名字", "míngzi", "နာမည်", "မင်းဇီ", "name", "noun"),
+    v("d03-v07", "是", "shì", "ဖြစ်သည် / ဟုတ်သည်", "ရှီ", "to be", "verb"),
+    v("d03-v08", "中国人", "Zhōngguó rén", "တရုတ်လူမျိုး", "ဂျုံကွော ရိန်း", "Chinese person", "noun"),
+    v("d03-v09", "缅甸人", "Miǎndiàn rén", "မြန်မာလူမျိုး", "မျန်ဒျန် ရိန်း", "Myanmar person", "noun"),
+    v("d03-v10", "学生", "xuésheng", "ကျောင်းသား", "ရှဲ့ရှောင်", "student", "noun"),
+    v("d03-v11", "老师", "lǎoshī", "ဆရာ / ဆရာမ", "လောင်ရှီ", "teacher", "noun"),
+    v("d03-v12", "很高兴认识你", "hěn gāoxìng rènshi nǐ", "တွေ့ရတာ ဝမ်းသာပါတယ်", "ဟိန်းကောင်ရှင်း ရိန်းရှီ နီ", "nice to meet you", "phrase"),
+  ],
+  grammar: [
+    grammar(
+      "နာမည်ပြောခြင်း",
+      "Saying your name",
+      "A သည် B ဖြစ်သည်ဟု ပြောရန် 我叫 + နာမည် ကို သုံးသည်။ မိမိကိုယ်ကို မိတ်ဆက်ရာတွင် 我叫… နှင့် 我是… နှစ်မျိုးလုံး သုံးနိုင်သည်။",
+      "To say your name, use 我叫 + name. For a simple introduction both 我叫… and 我是… are common.",
+      "我叫 + [name] / 我是 + [nationality / job]",
+      [
+        { hanzi: "我叫昂。", pinyin: "Wǒ jiào Āng.", my: "ကျွန်တော် အောင် ပါ။", en: "My name is Aung." },
+        { hanzi: "我是缅甸人。", pinyin: "Wǒ shì Miǎndiàn rén.", my: "ကျွန်တော် မြန်မာလူမျိုးပါ။", en: "I am Myanmar." },
+        { hanzi: "我是学生。", pinyin: "Wǒ shì xuéshēng.", my: "ကျွန်တော် ကျောင်းသားပါ။", en: "I am a student." },
+      ],
+    ),
+    grammar(
+      "နာမည်မေးခြင်း",
+      "Asking a name",
+      "အခြားသူ၏ နာမည်မေးရန် 你叫什么名字？ ကို သုံးသည်။ ယဉ်ကျေးလိုလျှင် 请问 ကို ရှေ့ကထည့်ပါ။",
+      "Ask someone's name with 你叫什么名字？ Add 请问 in front for politeness.",
+      "你叫什么名字？",
+      [
+        { hanzi: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", my: "မင်းနာမည် ဘယ်လိုခေါ်လဲ?", en: "What is your name?" },
+        { hanzi: "请问，您叫什么名字？", pinyin: "Qǐngwèn, nín jiào shénme míngzi?", my: "တစ်ခုမေးပါရစေ၊ ဆရာ့နာမည် ဘယ်လိုခေါ်လဲ?", en: "May I ask, what is your name?" },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ဘာသာစကားဖလှယ်ပွဲတွင် မိတ်ဆက်ခြင်း", "Introducing yourself at a language exchange"),
+    setting: bi("ဘာသာစကားလေ့လာသူများ တွေ့ဆုံပွဲ", "A meetup for language learners"),
+    lines: [
+      line("မေ", "Mei", "你好！我叫美。你叫什么名字？", "Nǐ hǎo! Wǒ jiào Měi. Nǐ jiào shénme míngzi?", "မင်္ဂလာပါ! ကျွန်မ မေ ပါ။ မင်းနာမည် ဘယ်လိုခေါ်လဲ?", "Hello! My name is Mei. What is your name?"),
+      line("အောင်", "Aung", "你好，美！我叫昂。", "Nǐ hǎo, Měi! Wǒ jiào Āng.", "မင်္ဂလာပါ မေ! ကျွန်တော် အောင် ပါ။", "Hello, Mei! My name is Aung."),
+      line("မေ", "Mei", "很高兴认识你。你是哪国人？", "Hěn gāoxìng rènshi nǐ. Nǐ shì nǎ guó rén?", "တွေ့ရတာ ဝမ်းသာပါတယ်။ မင်းက ဘယ်နိုင်ငံသားလဲ?", "Nice to meet you. What nationality are you?"),
+      line("အောင်", "Aung", "我是缅甸人。我是学生。你呢？", "Wǒ shì Miǎndiàn rén. Wǒ shì xuéshēng. Nǐ ne?", "ကျွန်တော် မြန်မာလူမျိုးပါ။ ကျောင်းသားပါ။ မင်းရော?", "I am Myanmar. I am a student. And you?"),
+      line("မေ", "Mei", "我是中国人，我是老师。", "Wǒ shì Zhōngguó rén, wǒ shì lǎoshī.", "ကျွန်မ တရုတ်လူမျိုးပါ၊ ဆရာမပါ။", "I am Chinese, I am a teacher."),
+      line("အောင်", "Aung", "很好！很高兴认识你。", "Hěn hǎo! Hěn gāoxìng rènshi nǐ.", "ကောင်းတယ်! တွေ့ရတာ ဝမ်းသာပါတယ်။", "Great! Nice to meet you."),
+    ],
+  },
+  flashcards: ["d03-v01", "d03-v02", "d03-v05", "d03-v06", "d03-v07", "d03-v08", "d03-v09", "d03-v10", "d03-v11", "d03-v12"],
+  quiz: [
+    mc(
+      "d03-q1",
+      bi("“我叫美” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 我叫美 mean?"),
+      [c("a", "ကျွန်မ မေ ပါ · I am Mei"), c("b", "ကျွန်မနာမည် မေ · My name is Mei"), c("c", "သူက မေ · She is Mei"), c("d", "ကျွန်မ မေကို ကြိုက်တယ် · I like Mei")],
+      "b",
+      bi("我叫 + နာမည် = ကျွန်တော်/ကျွန်မ … ပါ။", "我叫 + name means my name is…"),
+    ),
+    mc(
+      "d03-q2",
+      bi("“သူ (မ)” အတွက် ဘယ်နာမ်စားကို သုံးလဲ?", "Which pronoun is used for she?"),
+      [c("a", "他 · he"), c("b", "我 · I"), c("c", "她 · she"), c("d", "你 · you")],
+      "c",
+      bi("她 (tā) = သူ (မ)။", "她 (tā) means she."),
+    ),
+    mc(
+      "d03-q3",
+      bi("“我是学生” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 我是学生 mean?"),
+      [c("a", "ကျွန်တော် ဆရာပါ · I am a teacher"), c("b", "ကျွန်တော် ကျောင်းသားပါ · I am a student"), c("c", "မင်း ကျောင်းသားလား · You are a student"), c("d", "ကျွန်တော် တရုတ်လူမျိုးပါ · I am Chinese")],
+      "b",
+      bi("学生 (xuésheng) = ကျောင်းသား။", "学生 (xuésheng) means student."),
+    ),
+    listen(
+      "d03-q4",
+      "很高兴认识你",
+      listenPrompt,
+      [c("a", "နှုတ်ဆက်ပါတယ် · Goodbye"), c("b", "တွေ့ရတာ ဝမ်းသာပါတယ် · Nice to meet you"), c("c", "ကျေးဇူးတင်ပါတယ် · Thank you"), c("d", "မနက်ခင်း မင်္ဂလာပါ · Good morning")],
+      "b",
+      bi("很高兴认识你 = တွေ့ရတာ ဝမ်းသာပါတယ်။", "很高兴认识你 means nice to meet you."),
+    ),
+    match(
+      "d03-q5",
+      bi("“缅甸人” က ဘယ်သူကို ရည်ညွှန်းလဲ?", "Who does 缅甸人 refer to?"),
+      [c("a", "တရုတ်လူမျိုး · A Chinese person"), c("b", "မြန်မာလူမျိုး · A Myanmar person"), c("c", "ဆရာ · A teacher"), c("d", "ကျောင်းသား · A student")],
+      "b",
+      bi("缅甸人 = မြန်မာလူမျိုး။", "缅甸人 means a Myanmar person."),
+    ),
+  ],
+};

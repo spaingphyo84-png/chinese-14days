@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day09: Lesson = {
+  day: 9,
+  slug: "daily-routine",
+  title: bi("နေ့စဉ် လုပ်ငန်းဆောင်တာများ", "Daily Routine"),
+  subtitle: bi("မနက်မှ ညအထိ တစ်နေ့တာကို ပြောပြခြင်း", "Describe a normal day from morning to night"),
+  icon: "Sunrise",
+  estimatedMinutes: 18,
+  objective: bi(
+    "တစ်နေ့တာ လုပ်ငန်းဆောင်တာများကို အချိန်နှင့်တွဲပြီး စဉ်လိုက်အတိုင်း ပြောပြနိုင်လာမည်။",
+    "Describe your daily routine in order, using time expressions.",
+  ),
+  vocabulary: [
+    v("d09-v01", "起床", "qǐchuáng", "အိပ်ရာထသည်", "ချီချွမ်", "to get up", "verb"),
+    v("d09-v02", "睡觉", "shuìjiào", "အိပ်သည်", "ရွှေကျောင်", "to sleep", "verb"),
+    v("d09-v03", "上班", "shàngbān", "အလုပ်သွားသည်", "ရှန်ပန်", "to go to work", "verb"),
+    v("d09-v04", "下班", "xiàbān", "အလုပ်ဆင်းသည်", "ရှာပန်", "to finish work", "verb"),
+    v("d09-v05", "吃饭", "chīfàn", "ထမင်းစားသည်", "ချီဖန်", "to eat a meal", "verb"),
+    v("d09-v06", "洗澡", "xǐzǎo", "ရေချိုးသည်", "ရှီဇောင်", "to shower", "verb"),
+    v("d09-v07", "工作", "gōngzuò", "အလုပ်", "ကုံဇွော", "work / job", "noun"),
+    v("d09-v08", "学习", "xuéxí", "သင်ယူသည်", "ရှဲ့ရှီ", "to study", "verb"),
+    v("d09-v09", "看电视", "kàn diànshì", "တီဗီကြည့်သည်", "ခန်ဒျန်ရှီ", "to watch TV", "verb"),
+    v("d09-v10", "手机", "shǒujī", "မိုဘိုင်းဖုန်း", "ရှိုကျီ", "mobile phone", "noun"),
+    v("d09-v11", "每天", "měitiān", "နေ့တိုင်း", "မေ့ထျန်", "every day", "adverb"),
+    v("d09-v12", "然后", "ránhòu", "ပြီးရင်", "ရန်ဟို", "then / afterwards", "adverb"),
+  ],
+  grammar: [
+    grammar(
+      "အချိန်၏ တည်နေရာ",
+      "Where time goes",
+      "တရုတ်ဘာသာတွင် အချိန်ကို ကြိယာရှေ့တွင် ထည့်သည်။ “ငါ မနက် ခုနစ်နာရီ အိပ်ရာထတယ်” = 我早上七点起床။",
+      "In Chinese, time comes before the verb. “I get up at 7 in the morning” = 我早上七点起床.",
+      "[subject] + [time] + [verb]",
+      [
+        { hanzi: "我早上七点起床。", pinyin: "Wǒ zǎoshang qī diǎn qǐchuáng.", my: "ကျွန်တော် မနက် ခုနစ်နာရီ အိပ်ရာထတယ်။", en: "I get up at 7 a.m." },
+        { hanzi: "我晚上十点睡觉。", pinyin: "Wǒ wǎnshang shí diǎn shuìjiào.", my: "ကျွန်တော် ည ဆယ်နာရီ အိပ်တယ်။", en: "I sleep at 10 p.m." },
+      ],
+    ),
+    grammar(
+      "“နေ့တိုင်း” နှင့် စဉ်လိုက်ခြင်း",
+      "Every day and sequencing",
+      "每天 (měitiān) ကို ကြိယာရှေ့တွင် ထည့်သည်။ လုပ်ငန်းစဉ်များကို 然后 (ránhòu, ပြီးရင်) ဖြင့် ဆက်စပ်နိုင်သည်။",
+      "Put 每天 (every day) before the verb. Connect steps with 然后 (then).",
+      "每天 + [verb] + 然后 + [verb]",
+      [
+        { hanzi: "我每天学习中文。", pinyin: "Wǒ měitiān xuéxí Zhōngwén.", my: "ကျွန်တော် နေ့တိုင်း တရုတ်စကား သင်တယ်။", en: "I study Chinese every day." },
+        { hanzi: "我吃饭，然后看电视。", pinyin: "Wǒ chīfàn, ránhòu kàn diànshì.", my: "ကျွန်တော် ထမင်းစားပြီး ရုပ်မြင်သံကြား ကြည့်တယ်။", en: "I eat, then watch TV." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("နေ့စဉ်ဘဝ နှိုင်းယှဉ်ခြင်း", "Comparing daily schedules"),
+    setting: bi("သူငယ်ချင်းနှစ်ဦး မိမိတို့၏ တစ်နေ့တာကို ပြောနေသည်", "Two friends compare their days"),
+    lines: [
+      line("မေ", "Mei", "你每天几点起床？", "Nǐ měitiān jǐ diǎn qǐchuáng?", "မင်း နေ့တိုင်း ဘယ်နှစ်နာရီ အိပ်ရာထလဲ?", "What time do you get up every day?"),
+      line("အောင်", "Aung", "我早上六点起床，然后洗澡。", "Wǒ zǎoshang liù diǎn qǐchuáng, ránhòu xǐzǎo.", "ကျွန်တော် မနက် ခြောက်နာရီ ထတယ်၊ ပြီးရင် ရေချိုးတယ်။", "I get up at six, then shower."),
+      line("မေ", "Mei", "几点上班？", "Jǐ diǎn shàngbān?", "ဘယ်နှစ်နာရီ အလုပ်သွားလဲ?", "What time do you go to work?"),
+      line("အောင်", "Aung", "八点上班，五点下班。", "Bā diǎn shàngbān, wǔ diǎn xiàbān.", "ရှစ်နာရီ အလုပ်သွား၊ ငါးနာရီ အလုပ်ဆင်း။", "Work at eight, finish at five."),
+      line("မေ", "Mei", "下班以后你做什么？", "Xiàbān yǐhòu nǐ zuò shénme?", "အလုပ်ဆင်းပြီးနောက် ဘာလုပ်လဲ?", "What do you do after work?"),
+      line("အောင်", "Aung", "我吃饭，然后学习中文。", "Wǒ chīfàn, ránhòu xuéxí Zhōngwén.", "ကျွန်တော် ထမင်းစားပြီး တရုတ်စကား သင်တယ်။", "I eat, then study Chinese."),
+      line("မေ", "Mei", "很好！你几点睡觉？", "Hěn hǎo! Nǐ jǐ diǎn shuìjiào?", "ကောင်းတယ်! မင်း ဘယ်နှစ်နာရီ အိပ်လဲ?", "Great! What time do you sleep?"),
+      line("အောင်", "Aung", "我晚上十一点睡觉。", "Wǒ wǎnshang shíyī diǎn shuìjiào.", "ကျွန်တော် ည ဆယ့်တစ်နာရီ အိပ်တယ်။", "I sleep at eleven at night."),
+    ],
+  },
+  flashcards: ["d09-v01", "d09-v02", "d09-v03", "d09-v04", "d09-v05", "d09-v06", "d09-v07", "d09-v08", "d09-v09", "d09-v10", "d09-v11", "d09-v12"],
+  quiz: [
+    mc(
+      "d09-q1",
+      bi("“起床” သည် ဘာကို ဆိုလဲ?", "What does 起床 mean?"),
+      [c("a", "အိပ်သည် · to sleep"), c("b", "အိပ်ရာထသည် · to get up"), c("c", "ရေချိုးသည် · to shower"), c("d", "အလုပ်သွားသည် · to go to work")],
+      "b",
+      bi("起床 (qǐchuáng) = အိပ်ရာထသည်။", "起床 means to get up."),
+    ),
+    mc(
+      "d09-q2",
+      bi("“ကျွန်တော် နေ့တိုင်း တရုတ်စကား သင်တယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “I study Chinese every day”?"),
+      [c("a", "我每天学习中文 · Wǒ měitiān xuéxí Zhōngwén"), c("b", "我学习每天中文 · Wǒ xuéxí měitiān Zhōngwén"), c("c", "每天我中文学习 · Měitiān wǒ Zhōngwén xuéxí"), c("d", "我中文每天学习 · Wǒ Zhōngwén měitiān xuéxí")],
+      "a",
+      bi("每天 ကို ကြိယာရှေ့ ထည့်သည်။", "每天 goes before the verb."),
+    ),
+    listen(
+      "d09-q3",
+      "上班",
+      listenPrompt,
+      [c("a", "အလုပ်ဆင်းသည် · finish work"), c("b", "အလုပ်သွားသည် · go to work"), c("c", "အိပ်ရာထသည် · get up"), c("d", "ထမင်းစားသည် · eat")],
+      "b",
+      bi("上班 (shàngbān) = အလုပ်သွားသည်။", "上班 means to go to work."),
+    ),
+    match(
+      "d09-q4",
+      bi("“然后” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 然后?"),
+      [c("a", "မနက် · morning"), c("b", "ပြီးရင် · then"), c("c", "နေ့တိုင်း · every day"), c("d", "အလုပ် · work")],
+      "b",
+      bi("然后 = ပြီးရင်။", "然后 means then / afterwards."),
+    ),
+    mc(
+      "d09-q5",
+      bi("အချိန်ကို ကြိယာ၏ ဘယ်နေရာတွင် ထည့်သနည်း?", "Where does the time expression go?"),
+      [c("a", "ကြိယာနောက် · after the verb"), c("b", "ကြိယာရှေ့ · before the verb"), c("c", "ဝါကျအဆုံး · at the end"), c("d", "မည်သည့်နေရာမဆို · anywhere")],
+      "b",
+      bi("တရုတ်ဘာသာတွင် အချိန်သည် ကြိယာရှေ့ ရောက်သည်။", "In Chinese, time comes before the verb."),
+    ),
+  ],
+};

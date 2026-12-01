@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day14: Lesson = {
+  day: 14,
+  slug: "review",
+  title: bi("ပြန်လည်သုံးသပ်ခြင်းနှင့် လက်တွေ့စကားပြော", "Review & Real-Life Conversation"),
+  subtitle: bi("၁၄ ရက်တာ သင်ယူမှုကို ပေါင်းစပ်အသုံးချခြင်း", "Bring everything together"),
+  icon: "GraduationCap",
+  estimatedMinutes: 20,
+  objective: bi(
+    "ရက်ပေါင်း ၁၄ ရက်အတွင်း သင်ယူခဲ့သော စကားလုံးများနှင့် ပုံစံများကို ပေါင်းစပ်ပြီး လက်တွေ့စကားပြောနိုင်လာမည်။",
+    "Consolidate all 14 days and hold a short real-life conversation in Mandarin.",
+  ),
+  vocabulary: [
+    v("d14-v01", "恭喜", "gōngxǐ", "ဂုဏ်ယူပါတယ်", "ကုံရှီ", "congratulations", "phrase"),
+    v("d14-v02", "完成", "wánchéng", "ပြီးစီးသည်", "ဝမ်ချိန်း", "to complete", "verb"),
+    v("d14-v03", "毕业", "bìyè", "သင်တန်းဆင်းသည်", "ပီယဲ့", "to graduate", "verb"),
+    v("d14-v04", "希望", "xīwàng", "မျှော်လင့်သည်", "ရှီဝမ်း", "to hope", "verb"),
+    v("d14-v05", "未来", "wèilái", "အနာဂတ်", "ဝေ့လိုင်", "future", "noun"),
+    v("d14-v06", "加油", "jiāyóu", "ကြိုးစားပါ / အားတင်းပါ", "ကျာယို", "keep it up", "phrase"),
+    v("d14-v07", "一定", "yídìng", "သေချာပေါက်", "ယီဒင်း", "definitely", "adverb"),
+    v("d14-v08", "我会说中文", "wǒ huì shuō Zhōngwén", "ကျွန်တော် တရုတ်လို ပြောတတ်သည်", "ဝေါ ဟွေ ရွှော ဂျုံဝိန်း", "I can speak Chinese", "phrase"),
+    v("d14-v09", "谢谢你的帮助", "xièxie nǐ de bāngzhù", "သင့်အကူအညီအတွက် ကျေးဇူးတင်ပါတယ်", "ရှဲ့ရှဲ့ နီတာ ပန်ဂျူ", "thank you for your help", "phrase"),
+    v("d14-v10", "再见", "zàijiàn", "နှုတ်ဆက်ပါတယ်", "ဇိုင်းကျဲန်", "goodbye", "phrase"),
+  ],
+  grammar: [
+    grammar(
+      "သင်ယူခဲ့သော ပုံစံများ ပြန်လည်အသုံးချခြင်း",
+      "Putting the patterns together",
+      "ယခု သင်သည် မိတ်ဆက်ခြင်း (我叫…)，အစားအစာမှာယူခြင်း (我要…)，နေရာမေးခြင်း (…在哪里？)，ဝါသနာပြောခြင်း (我喜欢…) နှင့် နှုတ်ဆက်ခြင်း (再见) တို့ကို ပေါင်းစပ်ပြောနိုင်ပါပြီ။",
+      "You can now combine introductions (我叫…), ordering (我要…), asking locations (…在哪里？), hobbies (我喜欢…), and goodbyes (再见).",
+      "[self-intro] + [need] + [location] + [thanks]",
+      [
+        { hanzi: "我叫昂，我是缅甸人。", pinyin: "Wǒ jiào Āng, wǒ shì Miǎndiàn rén.", my: "ကျွန်တော် အောင် ပါ၊ မြန်မာလူမျိုးပါ။", en: "My name is Aung; I am Myanmar." },
+        { hanzi: "我要一碗面条，谢谢。", pinyin: "Wǒ yào yì wǎn miàntiáo, xièxie.", my: "ကျွန်တော် ခေါက်ဆွဲ တစ်ပန်းကန် လိုချင်တယ်၊ ကျေးဇူးတင်ပါတယ်။", en: "I'd like a bowl of noodles, thank you." },
+      ],
+    ),
+    grammar(
+      "အနာဂတ်အတွက် မျှော်လင့်ချက်",
+      "Talking about the future",
+      "“ကျွန်တော် … ဖို့ မျှော်လင့်တယ်” ဟု ပြောရန် 我希望 + ဝါကျ ကို သုံးသည်။ 加油 (ကြိုးစားပါ) ဖြင့် အားပေးနိုင်သည်။",
+      "Say “I hope…” with 我希望 + clause. Encourage others with 加油 (keep it up).",
+      "我希望 + [clause]",
+      [
+        { hanzi: "我希望再去中国。", pinyin: "Wǒ xīwàng zài qù Zhōngguó.", my: "ကျွန်တော် တရုတ်ကို ထပ်သွားချင်တယ်။", en: "I hope to go to China again." },
+        { hanzi: "你一定可以！加油！", pinyin: "Nǐ yídìng kěyǐ! Jiāyóu!", my: "မင်း သေချာပေါက် လုပ်နိုင်တယ်! ကြိုးစားပါ!", en: "You can definitely do it! Keep going!" },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("လက်တွေ့စကားပြောခန်း", "A real-life conversation"),
+    setting: bi("ဟိုတယ်အနီးရှိ စားသောက်ဆိုင်တွင် မိတ်ဆွေနှစ်ဦး တွေ့ဆုံခြင်း", "Two friends meet at a restaurant near a hotel"),
+    lines: [
+      line("မေ", "Mei", "你好！很高兴又见到你。", "Nǐ hǎo! Hěn gāoxìng yòu jiàndào nǐ.", "မင်္ဂလာပါ! ထပ်တွေ့ရတာ ဝမ်းသာပါတယ်။", "Hello! Nice to see you again."),
+      line("အောင်", "Aung", "你好！我叫昂，我是缅甸人。", "Nǐ hǎo! Wǒ jiào Āng, wǒ shì Miǎndiàn rén.", "မင်္ဂလာပါ! ကျွန်တော် အောင် ပါ၊ မြန်မာလူမျိုးပါ။", "Hello! My name is Aung; I am Myanmar."),
+      line("မေ", "Mei", "你现在在哪里工作？", "Nǐ xiànzài zài nǎlǐ gōngzuò?", "အခု ဘယ်မှာ အလုပ်လုပ်နေလဲ?", "Where do you work now?"),
+      line("အောင်", "Aung", "我在一家公司工作。今天是星期六，我休息。", "Wǒ zài yì jiā gōngsī gōngzuò. Jīntiān shì xīngqī liù, wǒ xiūxi.", "ကျွန်တော် ကုမ္ပဏီတစ်ခုမှာ အလုပ်လုပ်တယ်။ ဒီနေ့ စနေနေ့၊ အားလပ်တယ်။", "I work at a company. Today is Saturday, so I'm off."),
+      line("မေ", "Mei", "太好了！你想吃什么？", "Tài hǎo le! Nǐ xiǎng chī shénme?", "အရမ်းကောင်းတယ်! ဘာစားချင်လဲ?", "Great! What do you want to eat?"),
+      line("အောင်", "Aung", "我要一碗面条，一杯茶。", "Wǒ yào yì wǎn miàntiáo, yì bēi chá.", "ကျွန်တော် ခေါက်ဆွဲ တစ်ပန်းကန်၊ လက်ဖက်ရည် တစ်ခွက် လိုချင်တယ်။", "I want a bowl of noodles and a cup of tea."),
+      line("မေ", "Mei", "面条很好吃！厕所在右边。", "Miàntiáo hěn hǎochī! Cèsuǒ zài yòubian.", "ခေါက်ဆွဲ အရသာရှိတယ်! အိမ်သာက ညာဘက်မှာ။", "The noodles are delicious! The toilet is on the right."),
+      line("အောင်", "Aung", "谢谢你的帮助。我会说中文了！", "Xièxie nǐ de bāngzhù. Wǒ huì shuō Zhōngwén le!", "သင့်အကူအညီအတွက် ကျေးဇူးတင်ပါတယ်။ ကျွန်တော် တရုတ်လို ပြောတတ်လာပြီ!", "Thank you for your help. I can speak Chinese now!"),
+      line("မေ", "Mei", "恭喜你！加油！", "Gōngxǐ nǐ! Jiāyóu!", "ဂုဏ်ယူပါတယ်! ကြိုးစားပါ!", "Congratulations! Keep it up!"),
+      line("အောင်", "Aung", "谢谢！再见！", "Xièxie! Zàijiàn!", "ကျေးဇူးတင်ပါတယ်! နှုတ်ဆက်ပါတယ်!", "Thank you! Goodbye!"),
+    ],
+  },
+  flashcards: ["d14-v01", "d14-v02", "d14-v03", "d14-v04", "d14-v05", "d14-v06", "d14-v07", "d14-v08", "d14-v09", "d14-v10"],
+  quiz: [
+    mc(
+      "d14-q1",
+      bi("“恭喜” ကို ဘယ်အချိန်တွင် သုံးလဲ?", "When do you use 恭喜?"),
+      [c("a", "တောင်းပန်သည့်အခါ · when apologizing"), c("b", "ဂုဏ်ယူသည့်အခါ · when congratulating"), c("c", "ဈေးဆစ်သည့်အခါ · when bargaining"), c("d", "လမ်းမေးသည့်အခါ · when asking directions")],
+      "b",
+      bi("恭喜 = ဂုဏ်ယူပါတယ်။", "恭喜 means congratulations."),
+    ),
+    mc(
+      "d14-q2",
+      bi("“ကျွန်တော် တရုတ်လို ပြောတတ်တယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “I can speak Chinese”?"),
+      [c("a", "我会说中文 · Wǒ huì shuō Zhōngwén"), c("b", "我说中文会 · Wǒ shuō Zhōngwén huì"), c("c", "中文我会说 · Zhōngwén wǒ huì shuō"), c("d", "我说会中文 · Wǒ shuō huì Zhōngwén")],
+      "a",
+      bi("我会说中文 = ကျွန်တော် တရုတ်လို ပြောတတ်တယ်။", "我会说中文 means I can speak Chinese."),
+    ),
+    listen(
+      "d14-q3",
+      "加油",
+      listenPrompt,
+      [c("a", "ကျေးဇူးတင်ပါတယ် · thank you"), c("b", "ကြိုးစားပါ · keep it up"), c("c", "တောင်းပန်ပါတယ် · sorry"), c("d", "နှုတ်ဆက်ပါတယ် · goodbye")],
+      "b",
+      bi("加油 = ကြိုးစားပါ / အားတင်းပါ။", "加油 means keep it up."),
+    ),
+    match(
+      "d14-q4",
+      bi("“希望” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 希望?"),
+      [c("a", "မျှော်လင့်သည် · to hope"), c("b", "ပြီးစီးသည် · to complete"), c("c", "သင်တန်းဆင်းသည် · to graduate"), c("d", "အနာဂတ် · future")],
+      "a",
+      bi("希望 = မျှော်လင့်သည်။", "希望 means to hope."),
+    ),
+    mc(
+      "d14-q5",
+      bi("ဟိုတယ်တွင် အခန်းမှာယူရန် ဘယ်ပုံစံကို သုံးလဲ?", "Which pattern do you use to book a hotel room?"),
+      [c("a", "我要预订一个房间 · Wǒ yào yùdìng yí ge fángjiān"), c("b", "我头疼 · Wǒ tóuténg"), c("c", "我喜欢听音乐 · Wǒ xǐhuan tīng yīnyuè"), c("d", "太贵了 · Tài guì le")],
+      "a",
+      bi("预订 = ကြိုတင်မှာယူသည်။", "预订 means to reserve."),
+    ),
+  ],
+};

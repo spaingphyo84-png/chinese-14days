@@ -1,0 +1,108 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day02: Lesson = {
+  day: 2,
+  slug: "numbers",
+  title: bi("နံပါတ်များနှင့် ငွေ", "Numbers & Money"),
+  subtitle: bi("၁ မှ ၁၀၀၀ အထိ ရေတွက်ခြင်းနှင့် ဈေးနှုန်းမေးခြင်း", "Count to 1000 and ask prices"),
+  icon: "Hash",
+  estimatedMinutes: 18,
+  objective: bi(
+    "၁ မှ ၁၀၀၀ အထိ ရေတွက်နိုင်ပြီး ဈေးနှုန်းနှင့် ဖုန်းနံပါတ်များကို နားလည်နိုင်လာမည်။",
+    "Count from 1 to 1000, understand prices, and say phone numbers.",
+  ),
+  vocabulary: [
+    v("d02-v01", "一", "yī", "တစ်", "ယီ", "one", "number"),
+    v("d02-v02", "二", "èr", "နှစ်", "အာ", "two", "number"),
+    v("d02-v03", "三", "sān", "သုံး", "ဆန်", "three", "number"),
+    v("d02-v04", "四", "sì", "လေး", "စီ", "four", "number"),
+    v("d02-v05", "五", "wǔ", "ငါး", "ဝူ", "five", "number"),
+    v("d02-v06", "六", "liù", "ခြောက်", "လျို", "six", "number"),
+    v("d02-v07", "七", "qī", "ခုနစ်", "ချီ", "seven", "number"),
+    v("d02-v08", "八", "bā", "ရှစ်", "ပါ", "eight", "number"),
+    v("d02-v09", "九", "jiǔ", "ကိုး", "ကျို", "nine", "number"),
+    v("d02-v10", "十", "shí", "ဆယ်", "ရှီ", "ten", "number"),
+    v("d02-v11", "一百", "yì bǎi", "တစ်ရာ", "ယီပါယ်", "one hundred", "number"),
+    v("d02-v12", "钱", "qián", "ငွေ", "ချန်", "money", "noun"),
+    v("d02-v13", "块", "kuài", "ကျပ် / ယွမ် (ငွေယူနစ်)", "ခွိုင်", "yuan (currency unit)", "measure word"),
+    v("d02-v14", "多少钱", "duōshao qián", "ဘယ်လောက်လဲ", "ဒွါရှောင် ချန်", "how much money", "phrase"),
+  ],
+  grammar: [
+    grammar(
+      "နံပါတ်တည်ဆောက်ပုံ",
+      "Building numbers",
+      "၁၁ မှ ၉၉ အထိကို 十 ကို အခြေခံပြီး ဖွဲ့သည်။ ၁၁ = 十一 (ဆယ်+တစ်)၊ ၂၀ = 二十 (နှစ်+ဆယ်)၊ ၂၁ = 二十一 (နှစ်+ဆယ်+တစ်)။ ရာဂဏန်းအတွက် 百 ကို သုံးသည်။",
+      "Numbers 11–99 are built on 十. 11 = 十一 (ten-one), 20 = 二十 (two-ten), 21 = 二十一 (two-ten-one). Use 百 for hundreds.",
+      "[十/百] + [number]",
+      [
+        { hanzi: "十五", pinyin: "shíwǔ", my: "ဆယ့်ငါး", en: "fifteen" },
+        { hanzi: "二十", pinyin: "èrshí", my: "နှစ်ဆယ်", en: "twenty" },
+        { hanzi: "三百五十", pinyin: "sān bǎi wǔshí", my: "သုံးရာ့ငါးဆယ်", en: "three hundred and fifty" },
+      ],
+    ),
+    grammar(
+      "ဈေးနှုန်းမေးခြင်း",
+      "Asking the price",
+      "ဈေးနှုန်းမေးရန် 多少钱？ (duōshao qián?) ကို သုံးသည်။ ငွေယူနစ် ယွမ်ကို 块 (kuài) ဖြင့် ပြောလေ့ရှိသည်။ ဥပမာ 十块 = ဆယ်ယွမ်။",
+      "Ask a price with 多少钱？ (duōshao qián?). The currency unit yuan is commonly spoken as 块 (kuài), e.g. 十块 = ten yuan.",
+      "[item] + 多少钱？ / [number] + 块",
+      [
+        { hanzi: "这个多少钱？", pinyin: "Zhège duōshao qián?", my: "ဒီဟာ ဘယ်လောက်လဲ?", en: "How much is this?" },
+        { hanzi: "五块钱。", pinyin: "Wǔ kuài qián.", my: "ငါးယွမ်ပါ။", en: "Five yuan." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ဈေးတွင် ဈေးနှုန်းမေးခြင်း", "Asking a price at the market"),
+    setting: bi("ဈေးဆိုင်တစ်ခုတွင် ဝယ်သူနှင့် ဈေးသည်", "A customer and a seller at a market stall"),
+    lines: [
+      line("ဝယ်သူ", "Customer", "老板，你好！", "Lǎobǎn, nǐ hǎo!", "ဆိုင်ရှင်၊ မင်္ဂလာပါ!", "Hello, shopkeeper!"),
+      line("ဈေးသည်", "Seller", "你好！你要什么？", "Nǐ hǎo! Nǐ yào shénme?", "မင်္ဂလာပါ! ဘာလိုချင်လဲ?", "Hello! What would you like?"),
+      line("ဝယ်သူ", "Customer", "这个多少钱？", "Zhège duōshao qián?", "ဒီဟာ ဘယ်လောက်လဲ?", "How much is this?"),
+      line("ဈေးသည်", "Seller", "十块钱。", "Shí kuài qián.", "ဆယ်ယွမ်ပါ။", "Ten yuan."),
+      line("ဝယ်သူ", "Customer", "我有二十块。", "Wǒ yǒu èrshí kuài.", "ကျွန်တော့်မှာ နှစ်ဆယ်ယွမ် ရှိတယ်။", "I have twenty yuan."),
+      line("ဈေးသည်", "Seller", "好，给你。", "Hǎo, gěi nǐ.", "ကောင်းပြီ၊ ဒီမှာ။", "Okay, here you go."),
+      line("ဝယ်သူ", "Customer", "谢谢，再见！", "Xièxie, zàijiàn!", "ကျေးဇူးတင်ပါတယ်၊ နှုတ်ဆက်ပါတယ်!", "Thanks, goodbye!"),
+    ],
+  },
+  flashcards: ["d02-v01", "d02-v02", "d02-v03", "d02-v04", "d02-v05", "d02-v06", "d02-v07", "d02-v08", "d02-v09", "d02-v10", "d02-v11", "d02-v14"],
+  quiz: [
+    mc(
+      "d02-q1",
+      bi("“七” သည် ဘယ်နံပါတ်လဲ?", "What number is 七?"),
+      [c("a", "၆ · six"), c("b", "၇ · seven"), c("c", "၈ · eight"), c("d", "၉ · nine")],
+      "b",
+      bi("七 (qī) = ခုနစ်။", "七 (qī) means seven."),
+    ),
+    mc(
+      "d02-q2",
+      bi("“三 + 四” က ဘယ်လောက်လဲ?", "What is 三 + 四?"),
+      [c("a", "五 · five"), c("b", "六 · six"), c("c", "七 · seven"), c("d", "八 · eight")],
+      "c",
+      bi("၃ + ၄ = ၇၊ 七 (qī)။", "Three plus four equals seven (七)."),
+    ),
+    listen(
+      "d02-q3",
+      "多少钱",
+      listenPrompt,
+      [c("a", "မင်္ဂလာလား? · How are you?"), c("b", "ဘယ်နှစ်နာရီလဲ? · What time is it?"), c("c", "ဘယ်လောက်လဲ? · How much money?"), c("d", "ဘယ်မှာလဲ? · Where are you?")],
+      "c",
+      bi("多少钱 (duōshao qián) = ဘယ်လောက်လဲ။", "多少钱 means how much money."),
+    ),
+    match(
+      "d02-q4",
+      bi("“一百” ဆိုတာ ဘယ်လောက်လဲ?", "What is 一百?"),
+      [c("a", "ဆယ် · ten"), c("b", "တစ်ရာ · one hundred"), c("c", "တစ်ထောင် · one thousand"), c("d", "တစ် · one")],
+      "b",
+      bi("一百 (yì bǎi) = တစ်ရာ။", "一百 means one hundred."),
+    ),
+    mc(
+      "d02-q5",
+      bi("“ငွေ” ကို ဘယ်စကားလုံးက ဆိုလဲ?", "Which word means money?"),
+      [c("a", "块 · kuài"), c("b", "钱 · qián"), c("c", "十 · shí"), c("d", "百 · bǎi")],
+      "b",
+      bi("钱 (qián) = ငွေ။", "钱 (qián) means money."),
+    ),
+  ],
+};

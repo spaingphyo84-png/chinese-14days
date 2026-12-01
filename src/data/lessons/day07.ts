@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day07: Lesson = {
+  day: 7,
+  slug: "directions",
+  title: bi("လမ်းညွှန်ခြင်းနှင့် သွားလာခြင်း", "Directions & Transport"),
+  subtitle: bi("နေရာမေးခြင်းနှင့် တက္ကစီ/ဘတ်စ်ကား စီးခြင်း", "Ask for places and take a taxi or bus"),
+  icon: "MapPin",
+  estimatedMinutes: 18,
+  objective: bi(
+    "နေရာတစ်ခု ဘယ်မှာရှိသည်ကို မေးနိုင်ပြီး တက္ကစီ သို့မဟုတ် ဘတ်စ်ကားဖြင့် သွားနိုင်လာမည်။",
+    "Ask where a place is and travel by taxi or bus.",
+  ),
+  vocabulary: [
+    v("d07-v01", "去", "qù", "သွားသည်", "ချူ", "to go", "verb"),
+    v("d07-v02", "哪里", "nǎlǐ", "ဘယ်မှာ", "နာလီ", "where", "pronoun"),
+    v("d07-v03", "车站", "chēzhàn", "ကားဂိတ်", "ချာဂျန်", "bus / transport station", "noun"),
+    v("d07-v04", "火车站", "huǒchēzhàn", "ရထားဘူတာ", "ဟွောချာဂျန်", "train station", "noun"),
+    v("d07-v05", "机场", "jīchǎng", "လေဆိပ်", "ကျီချောင်", "airport", "noun"),
+    v("d07-v06", "左边", "zuǒbian", "ဘယ်ဘက်", "ဇွောပျန်", "left side", "noun"),
+    v("d07-v07", "右边", "yòubian", "ညာဘက်", "ယိုပျန်", "right side", "noun"),
+    v("d07-v08", "前面", "qiánmiàn", "ရှေ့", "ချန်မျန်", "front / ahead", "noun"),
+    v("d07-v09", "后面", "hòumiàn", "နောက်", "ဟိုမျန်", "behind", "noun"),
+    v("d07-v10", "直走", "zhí zǒu", "တည့်တည့်သွား", "ဂျီဇို", "go straight", "verb"),
+    v("d07-v11", "出租车", "chūzūchē", "တက္ကစီ", "ချူဇူချာ", "taxi", "noun"),
+    v("d07-v12", "公共汽车", "gōnggòng qìchē", "ဘတ်စ်ကား", "ကုံကုံ ချီချာ", "bus", "noun"),
+  ],
+  grammar: [
+    grammar(
+      "နေရာမေးခြင်း",
+      "Asking where a place is",
+      "“A က ဘယ်မှာလဲ?” ဟု မေးရန် A + 在哪里？ ကို သုံးသည်။ ယဉ်ကျေးစွာ မေးလိုလျှင် 请问 ကို ရှေ့ကထည့်ပါ။",
+      "Ask “Where is A?” with A + 在哪里？ Add 请问 in front to be polite.",
+      "[place] + 在哪里？",
+      [
+        { hanzi: "火车站在哪里？", pinyin: "Huǒchēzhàn zài nǎlǐ?", my: "ရထားဘူတာ ဘယ်မှာလဲ?", en: "Where is the train station?" },
+        { hanzi: "请问，厕所在哪里？", pinyin: "Qǐngwèn, cèsuǒ zài nǎlǐ?", my: "တစ်ခုမေးပါရစေ၊ အိမ်သာ ဘယ်မှာလဲ?", en: "Excuse me, where is the toilet?" },
+      ],
+    ),
+    grammar(
+      "လမ်းညွှန်ချက်များ",
+      "Giving directions",
+      "လမ်းညွှန်ရာတွင် 直走 (တည့်တည့်သွား)၊ 左边 (ဘယ်ဘက်)၊ 右边 (ညာဘက်) တို့ကို သုံးသည်။ “ဘယ်ဘက်ကို ကွေ့ပါ” = 往左边走။",
+      "Give directions with 直走 (go straight), 左边 (left), 右边 (right). “Turn left” = 往左边走.",
+      "直走 / 往 + [direction] + 走",
+      [
+        { hanzi: "直走。", pinyin: "Zhí zǒu.", my: "တည့်တည့်သွားပါ။", en: "Go straight." },
+        { hanzi: "往右边走。", pinyin: "Wǎng yòubian zǒu.", my: "ညာဘက်ကို သွားပါ။", en: "Go to the right." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("တက္ကစီဖြင့် ရထားဘူတာသို့", "Taking a taxi to the train station"),
+    setting: bi("လမ်းဘေးတွင် တက္ကစီတင်ခြင်း", "Getting into a taxi on the street"),
+    lines: [
+      line("ခရီးသည်", "Passenger", "师傅，你好！我要去火车站。", "Shīfu, nǐ hǎo! Wǒ yào qù huǒchēzhàn.", "အစ်ကို၊ မင်္ဂလာပါ! ကျွန်တော် ရထားဘူတာကို သွားချင်တယ်။", "Hello, driver! I want to go to the train station."),
+      line("တက္ကစီသမား", "Driver", "好的。火车站很远。", "Hǎo de. Huǒchēzhàn hěn yuǎn.", "ကောင်းပါပြီ။ ရထားဘူတာက အရမ်းဝေးတယ်။", "Okay. The train station is far."),
+      line("ခရီးသည်", "Passenger", "多少钱？", "Duōshao qián?", "ဘယ်လောက်လဲ?", "How much?"),
+      line("တက္ကစီသမား", "Driver", "三十块。", "Sānshí kuài.", "သုံးဆယ်ယွမ်ပါ။", "Thirty yuan."),
+      line("ခရီးသည်", "Passenger", "机场在哪里？", "Jīchǎng zài nǎlǐ?", "လေဆိပ် ဘယ်မှာလဲ?", "Where is the airport?"),
+      line("တက္ကစီသမား", "Driver", "机场在前面，右边。", "Jīchǎng zài qiánmiàn, yòubian.", "လေဆိပ်က ရှေ့မှာ၊ ညာဘက်မှာ။", "The airport is ahead, on the right."),
+      line("ခရီးသည်", "Passenger", "谢谢！直走吗？", "Xièxie! Zhí zǒu ma?", "ကျေးဇူးတင်ပါတယ်! တည့်တည့်သွားမလား?", "Thank you! Do we go straight?"),
+      line("တက္ကစီသမား", "Driver", "对，直走。", "Duì, zhí zǒu.", "ဟုတ်တယ်၊ တည့်တည့်သွားတယ်။", "Yes, go straight."),
+    ],
+  },
+  flashcards: ["d07-v01", "d07-v02", "d07-v03", "d07-v04", "d07-v05", "d07-v06", "d07-v07", "d07-v10", "d07-v11", "d07-v12", "d07-v08", "d07-v09"],
+  quiz: [
+    mc(
+      "d07-q1",
+      bi("“ရထားဘူတာ” ကို ဘယ်လိုပြောလဲ?", "How do you say train station?"),
+      [c("a", "机场 · airport"), c("b", "火车站 · train station"), c("c", "车站 · bus station"), c("d", "厕所 · toilet")],
+      "b",
+      bi("火车站 (huǒchēzhàn) = ရထားဘူတာ။", "火车站 means train station."),
+    ),
+    mc(
+      "d07-q2",
+      bi("“直走” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 直走 mean?"),
+      [c("a", "ဘယ်ဘက်ကွေ့ · turn left"), c("b", "ညာဘက်ကွေ့ · turn right"), c("c", "တည့်တည့်သွား · go straight"), c("d", "နောက်ပြန် · go back")],
+      "c",
+      bi("直走 = တည့်တည့်သွား။", "直走 means go straight."),
+    ),
+    listen(
+      "d07-q3",
+      "出租车",
+      listenPrompt,
+      [c("a", "ဘတ်စ်ကား · bus"), c("b", "တက္ကစီ · taxi"), c("c", "ရထား · train"), c("d", "လေယာဉ် · airplane")],
+      "b",
+      bi("出租车 (chūzūchē) = တက္ကစီ။", "出租车 means taxi."),
+    ),
+    match(
+      "d07-q4",
+      bi("“左边” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 左边?"),
+      [c("a", "ညာဘက် · right side"), c("b", "ဘယ်ဘက် · left side"), c("c", "ရှေ့ · front"), c("d", "နောက် · behind")],
+      "b",
+      bi("左边 = ဘယ်ဘက်။", "左边 means the left side."),
+    ),
+    mc(
+      "d07-q5",
+      bi("“လေဆိပ် ဘယ်မှာလဲ?” ကို ဘယ်လိုပြောလဲ?", "How do you ask where the airport is?"),
+      [c("a", "机场去吗？ · Do you go to the airport?"), c("b", "机场在哪里？ · Where is the airport?"), c("c", "机场多少钱？ · How much is the airport?"), c("d", "机场直走。 · Go straight to the airport.")],
+      "b",
+      bi("A + 在哪里？ = A က ဘယ်မှာလဲ။", "[place] + 在哪里？ means where is [place]?"),
+    ),
+  ],
+};

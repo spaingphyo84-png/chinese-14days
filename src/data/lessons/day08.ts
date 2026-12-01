@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day08: Lesson = {
+  day: 8,
+  slug: "time",
+  title: bi("အချိန်၊ ရက်နှင့် ရက်စွဲ", "Time, Days & Dates"),
+  subtitle: bi("နာရီမေးခြင်းနှင့် ချိန်းဆိုခြင်း", "Tell time and make appointments"),
+  icon: "Clock",
+  estimatedMinutes: 18,
+  objective: bi(
+    "နာရီ၊ ရက်သတ္တပတ်၏ ရက်များနှင့် ရက်စွဲများကို ပြောနိုင်ပြီး ချိန်းဆိုနိုင်လာမည်။",
+    "Tell time, name weekdays, talk about dates, and make an appointment.",
+  ),
+  vocabulary: [
+    v("d08-v01", "今天", "jīntiān", "ဒီနေ့", "ကျင်းထျန်", "today", "noun"),
+    v("d08-v02", "明天", "míngtiān", "မနက်ဖန်", "မင်းထျန်", "tomorrow", "noun"),
+    v("d08-v03", "昨天", "zuótiān", "မနေ့", "ဇွောထျန်", "yesterday", "noun"),
+    v("d08-v04", "现在", "xiànzài", "အခု", "ရှန်းဇိုင်", "now", "noun"),
+    v("d08-v05", "几点", "jǐ diǎn", "ဘယ်နှစ်နာရီ", "ကျီဒျန်", "what time", "phrase"),
+    v("d08-v06", "早上", "zǎoshang", "မနက်", "ဇောင်ရှောင်", "morning", "noun"),
+    v("d08-v07", "中午", "zhōngwǔ", "နေ့လယ်", "ဂျုံဝူ", "noon", "noun"),
+    v("d08-v08", "晚上", "wǎnshang", "ည", "ဝမ်းရှောင်", "evening / night", "noun"),
+    v("d08-v09", "星期", "xīngqī", "ရက်သတ္တပတ်", "ရှင်းချီ", "week", "noun"),
+    v("d08-v10", "月", "yuè", "လ", "ယွဲ", "month", "noun"),
+    v("d08-v11", "日", "rì", "ရက်", "ရီ", "day (date)", "noun"),
+    v("d08-v12", "年", "nián", "နှစ်", "နျန်", "year", "noun"),
+  ],
+  grammar: [
+    grammar(
+      "နာရီမေးခြင်း",
+      "Asking the time",
+      "“အခု ဘယ်နှစ်နာရီလဲ?” ဟု မေးရန် 现在几点？ ကို သုံးသည်။ နာရီပြောရာတွင် နံပါတ် + 点 ကို သုံးသည်။ 三点 = သုံးနာရီ။",
+      "Ask the time with 现在几点？ Tell time with number + 点. 三点 = three o'clock.",
+      "现在几点？ / [number] + 点",
+      [
+        { hanzi: "现在几点？", pinyin: "Xiànzài jǐ diǎn?", my: "အခု ဘယ်နှစ်နာရီလဲ?", en: "What time is it now?" },
+        { hanzi: "现在三点。", pinyin: "Xiànzài sān diǎn.", my: "အခု သုံးနာရီ။", en: "It is three o'clock now." },
+        { hanzi: "早上八点。", pinyin: "Zǎoshang bā diǎn.", my: "မနက် ရှစ်နာရီ။", en: "Eight in the morning." },
+      ],
+    ),
+    grammar(
+      "ရက်စွဲပြောခြင်း",
+      "Talking about dates",
+      "ရက်စွဲကို ကြီးမားသော ယူနစ်မှ သေးငယ်သော ယူနစ်သို့ စဉ်သည် — နှစ်၊ လ၊ ရက်။ ဥပမာ 二〇二六年五月一日 = ၂၀၂၆ ခုနှစ် မေလ ၁ ရက်။ ရက်သတ္တပတ်၏ ရက်များကို 星期一 (တနင်္လာ) မှ 星期日 (တနင်္ဂနွေ) အထိ စဉ်သည်။",
+      "Dates go from largest to smallest unit — year, month, day. Example: 二〇二六年五月一日 = 1 May 2026. Weekdays run 星期一 (Monday) to 星期日 (Sunday).",
+      "[year] 年 + [month] 月 + [day] 日",
+      [
+        { hanzi: "今天几月几日？", pinyin: "Jīntiān jǐ yuè jǐ rì?", my: "ဒီနေ့ ဘယ်လ ဘယ်ရက်လဲ?", en: "What is today's date?" },
+        { hanzi: "今天五月一日。", pinyin: "Jīntiān wǔ yuè yī rì.", my: "ဒီနေ့ မေလ ၁ ရက်။", en: "Today is May 1st." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ချိန်းဆိုခြင်း", "Making an appointment"),
+    setting: bi("ဖုန်းဖြင့် မိတ်ဆွေနှစ်ဦး ချိန်းဆိုခြင်း", "Two friends arrange to meet by phone"),
+    lines: [
+      line("မေ", "Mei", "喂，昂！现在几点？", "Wèi, Āng! Xiànzài jǐ diǎn?", "ဟလို အောင်! အခု ဘယ်နှစ်နာရီလဲ?", "Hello, Aung! What time is it now?"),
+      line("အောင်", "Aung", "现在下午三点。", "Xiànzài xiàwǔ sān diǎn.", "အခု နေ့လယ် သုံးနာရီ။", "It is three in the afternoon."),
+      line("မေ", "Mei", "明天你有空吗？", "Míngtiān nǐ yǒu kòng ma?", "မနက်ဖန် မင်း အားလား?", "Are you free tomorrow?"),
+      line("အောင်", "Aung", "有。明天是星期几？", "Yǒu. Míngtiān shì xīngqī jǐ?", "အားတယ်။ မနက်ဖန် ဘယ်နေ့လဲ?", "Yes. What day is tomorrow?"),
+      line("မေ", "Mei", "明天是星期六。", "Míngtiān shì xīngqī liù.", "မနက်ဖန် စနေနေ့။", "Tomorrow is Saturday."),
+      line("အောင်", "Aung", "好，我们明天早上九点见。", "Hǎo, wǒmen míngtiān zǎoshang jiǔ diǎn jiàn.", "ကောင်းပြီ၊ ငါတို့ မနက်ဖန် မနက် ကိုးနာရီ တွေ့မယ်။", "Okay, let's meet tomorrow at nine in the morning."),
+      line("မေ", "Mei", "好，明天见！", "Hǎo, míngtiān jiàn!", "ကောင်းပြီ၊ မနက်ဖန် တွေ့မယ်!", "Okay, see you tomorrow!"),
+    ],
+  },
+  flashcards: ["d08-v01", "d08-v02", "d08-v03", "d08-v04", "d08-v05", "d08-v06", "d08-v07", "d08-v08", "d08-v09", "d08-v10", "d08-v11", "d08-v12"],
+  quiz: [
+    mc(
+      "d08-q1",
+      bi("“မနက်ဖန်” ကို ဘယ်လိုပြောလဲ?", "How do you say tomorrow?"),
+      [c("a", "昨天 · yesterday"), c("b", "今天 · today"), c("c", "明天 · tomorrow"), c("d", "现在 · now")],
+      "c",
+      bi("明天 (míngtiān) = မနက်ဖန်။", "明天 means tomorrow."),
+    ),
+    mc(
+      "d08-q2",
+      bi("“现在几点？” ကို ဘယ်လိုအဓိပ္ပာယ်ဖွင့်လဲ?", "What does 现在几点？ mean?"),
+      [c("a", "အခု ဘယ်နှစ်နာရီလဲ · What time is it now?"), c("b", "ဒီနေ့ ဘယ်ရက်လဲ · What date is it today?"), c("c", "မင်း ဘယ်မှာလဲ · Where are you?"), c("d", "ဒါ ဘယ်လောက်လဲ · How much is this?")],
+      "a",
+      bi("几点 = ဘယ်နှစ်နာရီ။", "几点 means what time."),
+    ),
+    listen(
+      "d08-q3",
+      "星期",
+      listenPrompt,
+      [c("a", "နှစ် · year"), c("b", "လ · month"), c("c", "ရက်သတ္တပတ် · week"), c("d", "နာရီ · hour")],
+      "c",
+      bi("星期 (xīngqī) = ရက်သတ္တပတ်။", "星期 means week."),
+    ),
+    match(
+      "d08-q4",
+      bi("“中午” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 中午?"),
+      [c("a", "မနက် · morning"), c("b", "နေ့လယ် · noon"), c("c", "ည · night"), c("d", "ညနေ · evening")],
+      "b",
+      bi("中午 = နေ့လယ်။", "中午 means noon."),
+    ),
+    mc(
+      "d08-q5",
+      bi("“နှစ်၊ လ၊ ရက်” ကို ဘယ်အစဉ်လိုက် ပြောလဲ?", "In what order do you say year, month, day?"),
+      [c("a", "ရက်၊ လ၊ နှစ် · day, month, year"), c("b", "လ၊ နှစ်၊ ရက် · month, year, day"), c("c", "နှစ်၊ လ၊ ရက် · year, month, day"), c("d", "နှစ်၊ ရက်၊ လ · year, day, month")],
+      "c",
+      bi("တရုတ်ဘာသာတွင် ကြီးမှ သေးသို့ စဉ်သည် — နှစ်၊ လ၊ ရက်။", "Chinese dates go from largest to smallest — year, month, day."),
+    ),
+  ],
+};

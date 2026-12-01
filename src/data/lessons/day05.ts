@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day05: Lesson = {
+  day: 5,
+  slug: "food",
+  title: bi("အစားအစာနှင့် သောက်စရာ", "Food & Drink"),
+  subtitle: bi("စားသောက်ဆိုင်တွင် မှာယူခြင်း", "Order food and drinks with confidence"),
+  icon: "UtensilsCrossed",
+  estimatedMinutes: 18,
+  objective: bi(
+    "စားသောက်ဆိုင်တွင် မီနူးတောင်းခြင်း၊ အစားအစာမှာယူခြင်းနှင့် ငွေရှင်းခြင်းတို့ကို လုပ်နိုင်လာမည်။",
+    "Ask for a menu, order food and drinks, and ask for the bill.",
+  ),
+  vocabulary: [
+    v("d05-v01", "吃", "chī", "စားသည်", "ချီ", "to eat", "verb"),
+    v("d05-v02", "喝", "hē", "သောက်သည်", "ဟာ", "to drink", "verb"),
+    v("d05-v03", "米饭", "mǐfàn", "ထမင်း", "မီဖန်", "cooked rice", "noun"),
+    v("d05-v04", "面条", "miàntiáo", "ခေါက်ဆွဲ", "မျန်ထျောင်", "noodles", "noun"),
+    v("d05-v05", "水", "shuǐ", "ရေ", "ရွှေ", "water", "noun"),
+    v("d05-v06", "茶", "chá", "လက်ဖက်ရည်", "ချာ", "tea", "noun"),
+    v("d05-v07", "咖啡", "kāfēi", "ကော်ဖီ", "ခါဖေ့", "coffee", "noun"),
+    v("d05-v08", "好吃", "hǎochī", "အရသာရှိသည်", "ဟောင်ချီ", "tasty", "adjective"),
+    v("d05-v09", "菜单", "càidān", "ဟင်းပွဲစာရင်း", "ချိုင်တန်", "menu", "noun"),
+    v("d05-v10", "服务员", "fúwùyuán", "ဝန်ဆောင်သူ", "ဖူဝူယွမ်း", "waiter / server", "noun"),
+    v("d05-v11", "我要", "wǒ yào", "ကျွန်တော် … လိုချင်သည်", "ဝေါ ယောင်", "I want", "phrase"),
+    v("d05-v12", "买单", "mǎidān", "ငွေရှင်းမယ်", "မိုင်တန်", "the bill, please", "phrase"),
+  ],
+  grammar: [
+    grammar(
+      "မှာယူခြင်း",
+      "Ordering",
+      "အစားအစာ သို့မဟုတ် သောက်စရာ မှာယူရန် 我要 + ပစ္စည်း ကို သုံးသည်။ ယဉ်ကျေးစွာ မေးလိုလျှင် 请给我… (ကျေးဇူးပြု၍ ကျွန်တော့်ကို … ပေးပါ) ကို သုံးနိုင်သည်။",
+      "Order with 我要 + item. For a polite request, use 请给我… (please give me…).",
+      "我要 + [food/drink]",
+      [
+        { hanzi: "我要一碗面条。", pinyin: "Wǒ yào yì wǎn miàntiáo.", my: "ကျွန်တော် ခေါက်ဆွဲ တစ်ပန်းကန် လိုချင်တယ်။", en: "I want a bowl of noodles." },
+        { hanzi: "请给我一杯茶。", pinyin: "Qǐng gěi wǒ yì bēi chá.", my: "ကျေးဇူးပြု၍ လက်ဖက်ရည် တစ်ခွက် ပေးပါ။", en: "Please give me a cup of tea." },
+      ],
+    ),
+    grammar(
+      "အရသာချီးမွမ်းခြင်း",
+      "Saying it is tasty",
+      "好吃 (hǎochī) သည် အစားအစာအတွက် “အရသာရှိတယ်” ဟု ဆိုသည်။ သောက်စရာအတွက် 好喝 (hǎohē) ကို သုံးသည်။",
+      "好吃 (hǎochī) means tasty for food. For drinks, use 好喝 (hǎohē).",
+      "[food] + 很好吃 / [drink] + 很好喝",
+      [
+        { hanzi: "这个面条很好吃。", pinyin: "Zhège miàntiáo hěn hǎochī.", my: "ဒီခေါက်ဆွဲ အရမ်းအရသာရှိတယ်။", en: "These noodles are delicious." },
+        { hanzi: "茶很好喝。", pinyin: "Chá hěn hǎohē.", my: "လက်ဖက်ရည် အရမ်းကောင်းတယ်။", en: "The tea is very good." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("စားသောက်ဆိုင်တွင် မှာယူခြင်း", "Ordering at a restaurant"),
+    setting: bi("အသေးစားစားသောက်ဆိုင်", "A small local restaurant"),
+    lines: [
+      line("ဝန်ထမ်း", "Waiter", "你好！几位？", "Nǐ hǎo! Jǐ wèi?", "မင်္ဂလာပါ! ဘယ်နှစ်ယောက်လဲ?", "Hello! How many people?"),
+      line("အောင်", "Aung", "一位。请给我菜单。", "Yí wèi. Qǐng gěi wǒ càidān.", "တစ်ယောက်ပါ။ ကျေးဇူးပြု၍ မီနူး ပေးပါ။", "One person. Please give me the menu."),
+      line("ဝန်ထမ်း", "Waiter", "好的。你要什么？", "Hǎo de. Nǐ yào shénme?", "ကောင်းပါပြီ။ ဘာလိုချင်လဲ?", "Okay. What would you like?"),
+      line("အောင်", "Aung", "我要一碗面条，一杯茶。", "Wǒ yào yì wǎn miàntiáo, yì bēi chá.", "ကျွန်တော် ခေါက်ဆွဲ တစ်ပန်းကန်၊ လက်ဖက်ရည် တစ်ခွက် လိုချင်တယ်။", "I want a bowl of noodles and a cup of tea."),
+      line("ဝန်ထမ်း", "Waiter", "好，请等一下。", "Hǎo, qǐng děng yíxià.", "ကောင်းပါပြီ၊ ခဏစောင့်ပါ။", "Okay, please wait a moment."),
+      line("အောင်", "Aung", "面条很好吃！谢谢。", "Miàntiáo hěn hǎochī! Xièxie.", "ခေါက်ဆွဲ အရမ်းအရသာရှိတယ်! ကျေးဇူးတင်ပါတယ်။", "The noodles are delicious! Thank you."),
+      line("အောင်", "Aung", "服务员，买单！", "Fúwùyuán, mǎidān!", "ဝန်ဆောင်သူ၊ ငွေရှင်းမယ်!", "Waiter, the bill please!"),
+    ],
+  },
+  flashcards: ["d05-v01", "d05-v02", "d05-v03", "d05-v04", "d05-v05", "d05-v06", "d05-v07", "d05-v08", "d05-v09", "d05-v10", "d05-v11", "d05-v12"],
+  quiz: [
+    mc(
+      "d05-q1",
+      bi("“ထမင်း” ကို ဘယ်စကားလုံးက ဆိုလဲ?", "Which word means cooked rice?"),
+      [c("a", "面条 · noodles"), c("b", "米饭 · rice"), c("c", "茶 · tea"), c("d", "水 · water")],
+      "b",
+      bi("米饭 (mǐfàn) = ထမင်း။", "米饭 means cooked rice."),
+    ),
+    mc(
+      "d05-q2",
+      bi("“我要一碗面条” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 我要一碗面条 mean?"),
+      [c("a", "ကျွန်တော် ခေါက်ဆွဲ တစ်ပန်းကန် လိုချင်တယ် · I want a bowl of noodles"), c("b", "ကျွန်တော် ထမင်း စားတယ် · I eat rice"), c("c", "ကျွန်တော် ရေ သောက်တယ် · I drink water"), c("d", "ကျွန်တော် လက်ဖက်ရည် လိုချင်တယ် · I want tea")],
+      "a",
+      bi("我要 = လိုချင်သည်၊ 一碗 = တစ်ပန်းကန်။", "我要 means I want; 一碗 means one bowl."),
+    ),
+    listen(
+      "d05-q3",
+      "好吃",
+      listenPrompt,
+      [c("a", "အရသာရှိတယ် · tasty"), c("b", "ပူတယ် · hot"), c("c", "အေးတယ် · cold"), c("d", "ဈေးကြီးတယ် · expensive")],
+      "a",
+      bi("好吃 (hǎochī) = အရသာရှိတယ်။", "好吃 means tasty."),
+    ),
+    match(
+      "d05-q4",
+      bi("“菜单” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 菜单?"),
+      [c("a", "ငွေရှင်းမယ် · the bill"), c("b", "မီနူး · menu"), c("c", "ဝန်ဆောင်သူ · waiter"), c("d", "ခေါက်ဆွဲ · noodles")],
+      "b",
+      bi("菜单 = ဟင်းပွဲစာရင်း (မီနူး)။", "菜单 means menu."),
+    ),
+    mc(
+      "d05-q5",
+      bi("ငွေရှင်းလိုလျှင် ဘယ်လိုပြောလဲ?", "How do you ask for the bill?"),
+      [c("a", "买单 · mǎidān"), c("b", "好吃 · hǎochī"), c("c", "我要 · wǒ yào"), c("d", "喝水 · hē shuǐ")],
+      "a",
+      bi("买单 (mǎidān) သည် ငွေရှင်းလိုသည့်အခါ သုံးသည်။", "买单 is used to ask for the bill."),
+    ),
+  ],
+};

@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day04: Lesson = {
+  day: 4,
+  slug: "family",
+  title: bi("မိသားစုနှင့် လူများ", "Family & People"),
+  subtitle: bi("မိသားစုဝင်များနှင့် သူငယ်ချင်းများအကြောင်း", "Talk about family members and friends"),
+  icon: "Users",
+  estimatedMinutes: 16,
+  objective: bi(
+    "မိသားစုဝင်များကို ခေါ်ဝေါ်နိုင်ပြီး မိသားစုတွင် ဘယ်သူတွေရှိသည်ကို ပြောပြနိုင်လာမည်။",
+    "Name family members and describe who is in your family.",
+  ),
+  vocabulary: [
+    v("d04-v01", "家", "jiā", "အိမ် / မိသားစု", "ကျာ", "home / family", "noun"),
+    v("d04-v02", "爸爸", "bàba", "အဖေ", "ပါပါ", "father", "noun"),
+    v("d04-v03", "妈妈", "māma", "အမေ", "မာမာ", "mother", "noun"),
+    v("d04-v04", "哥哥", "gēge", "အကို", "ကာကာ", "older brother", "noun"),
+    v("d04-v05", "姐姐", "jiějie", "အစ်မ", "ကျဲ့ကျဲ့", "older sister", "noun"),
+    v("d04-v06", "弟弟", "dìdi", "ညီ", "ဒီဒီ", "younger brother", "noun"),
+    v("d04-v07", "妹妹", "mèimei", "နှမ", "မေ့မေ့", "younger sister", "noun"),
+    v("d04-v08", "儿子", "érzi", "သား", "အာဇီ", "son", "noun"),
+    v("d04-v09", "女儿", "nǚ'ér", "သမီး", "နျူအာ", "daughter", "noun"),
+    v("d04-v10", "爷爷", "yéye", "အဘိုး (ဖခင်ဘက်)", "ယဲ့ယဲ့", "paternal grandfather", "noun"),
+    v("d04-v11", "奶奶", "nǎinai", "အဘွား (ဖခင်ဘက်)", "နိုင်းနိုင်း", "paternal grandmother", "noun"),
+    v("d04-v12", "朋友", "péngyou", "သူငယ်ချင်း", "ပိန်းယို", "friend", "noun"),
+  ],
+  grammar: [
+    grammar(
+      "ပိုင်ဆိုင်မှုပြောခြင်း",
+      "Saying what you have",
+      "“ကျွန်တော့်မှာ … ရှိတယ်” ဟု ပြောရန် 我有 + နံပါတ် + အတိုင်းအတာစကားလုံး + လူ/ပစ္စည်း ကို သုံးသည်။ လူအတွက် အတိုင်းအတာစကားလုံး 个 (gè) ကို သုံးလေ့ရှိသည်။",
+      "Say “I have…” with 我有 + number + measure word + noun. For people, the common measure word is 个 (gè).",
+      "我有 + [number] + 个 + [person]",
+      [
+        { hanzi: "我有一个哥哥。", pinyin: "Wǒ yǒu yí ge gēge.", my: "ကျွန်တော့်မှာ အကို တစ်ယောက် ရှိတယ်။", en: "I have an older brother." },
+        { hanzi: "我有两个妹妹。", pinyin: "Wǒ yǒu liǎng ge mèimei.", my: "ကျွန်မမှာ နှမ နှစ်ယောက် ရှိတယ်။", en: "I have two younger sisters." },
+      ],
+    ),
+    grammar(
+      "“နှစ်ယောက်” အတွက် 两",
+      "Using 两 for two people",
+      "个 ရှေ့တွင် “နှစ်” ကို 二 မဟုတ်ဘဲ 两 (liǎng) ကို သုံးသည်။ ဥပမာ 两个人 = လူနှစ်ယောက်။",
+      "Before a measure word, use 两 (liǎng) instead of 二 for “two”. For example, 两个人 = two people.",
+      "两 + 个 + [person]",
+      [
+        { hanzi: "两个孩子", pinyin: "liǎng ge háizi", my: "ကလေး နှစ်ယောက်", en: "two children" },
+        { hanzi: "两个朋友", pinyin: "liǎng ge péngyou", my: "သူငယ်ချင်း နှစ်ယောက်", en: "two friends" },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("မိသားစု ဓာတ်ပုံပြခြင်း", "Showing a family photo"),
+    setting: bi("သူငယ်ချင်းနှစ်ဦး အတူထိုင်နေသည်", "Two friends sitting together"),
+    lines: [
+      line("မေ", "Mei", "这是你的家人吗？", "Zhè shì nǐ de jiārén ma?", "ဒါ မင်းရဲ့ မိသားစုလား?", "Is this your family?"),
+      line("အောင်", "Aung", "是。这是我的爸爸和妈妈。", "Shì. Zhè shì wǒ de bàba hé māma.", "ဟုတ်တယ်။ ဒါ ကျွန်တော့်အဖေနဲ့ အမေ။", "Yes. This is my father and mother."),
+      line("မေ", "Mei", "你有兄弟姐妹吗？", "Nǐ yǒu xiōngdì jiěmèi ma?", "မင်းမှာ မောင်နှမတွေ ရှိလား?", "Do you have siblings?"),
+      line("အောင်", "Aung", "我有一个哥哥，一个妹妹。", "Wǒ yǒu yí ge gēge, yí ge mèimei.", "ကျွန်တော့်မှာ အကို တစ်ယောက်၊ နှမ တစ်ယောက် ရှိတယ်။", "I have one older brother and one younger sister."),
+      line("မေ", "Mei", "这是你的朋友吗？", "Zhè shì nǐ de péngyou ma?", "ဒါ မင်းရဲ့ သူငယ်ချင်းလား?", "Is this your friend?"),
+      line("အောင်", "Aung", "不是，这是我的姐姐。", "Bú shì, zhè shì wǒ de jiějie.", "မဟုတ်ဘူး၊ ဒါ ကျွန်တော့်အစ်မ။", "No, this is my older sister."),
+      line("မေ", "Mei", "你的家人很多！", "Nǐ de jiārén hěn duō!", "မင်းမိသားစုက လူများတယ်!", "You have a big family!"),
+    ],
+  },
+  flashcards: ["d04-v02", "d04-v03", "d04-v04", "d04-v05", "d04-v06", "d04-v07", "d04-v08", "d04-v09", "d04-v10", "d04-v11", "d04-v12"],
+  quiz: [
+    mc(
+      "d04-q1",
+      bi("“哥哥” နှင့် “弟弟” မှာ ဘာကွာခြားလဲ?", "What is the difference between 哥哥 and 弟弟?"),
+      [c("a", "哥哥 = ညီ၊ 弟弟 = အကို · older vs younger reversed"), c("b", "哥哥 = အကို၊ 弟弟 = ညီ · older vs younger brother"), c("c", "နှစ်ခုလုံး အစ်မ · both mean sister"), c("d", "နှစ်ခုလုံး အဖေ · both mean father")],
+      "b",
+      bi("哥哥 = အကို၊ 弟弟 = ညီ။", "哥哥 is older brother; 弟弟 is younger brother."),
+    ),
+    mc(
+      "d04-q2",
+      bi("“我有一个妹妹” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 我有一个妹妹 mean?"),
+      [c("a", "ကျွန်မမှာ နှမ တစ်ယောက် ရှိတယ် · I have a younger sister"), c("b", "ကျွန်မမှာ အကို တစ်ယောက် ရှိတယ် · I have an older brother"), c("c", "ကျွန်မမှာ သား တစ်ယောက် ရှိတယ် · I have a son"), c("d", "ကျွန်မမှာ သူငယ်ချင်း တစ်ယောက် ရှိတယ် · I have a friend")],
+      "a",
+      bi("妹妹 = နှမ။", "妹妹 means younger sister."),
+    ),
+    listen(
+      "d04-q3",
+      "朋友",
+      listenPrompt,
+      [c("a", "မိသားစု · family"), c("b", "သူငယ်ချင်း · friend"), c("c", "သား · son"), c("d", "အဘွား · grandmother")],
+      "b",
+      bi("朋友 (péngyou) = သူငယ်ချင်း။", "朋友 means friend."),
+    ),
+    match(
+      "d04-q4",
+      bi("“女儿” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 女儿?"),
+      [c("a", "သား · son"), c("b", "သမီး · daughter"), c("c", "အမေ · mother"), c("d", "အစ်မ · older sister")],
+      "b",
+      bi("女儿 = သမီး။", "女儿 means daughter."),
+    ),
+    mc(
+      "d04-q5",
+      bi("“လူနှစ်ယောက်” ကို ဘယ်လိုပြောလဲ?", "How do you say two people?"),
+      [c("a", "二个 · èr ge"), c("b", "两个 · liǎng ge"), c("c", "二个人 · èr ge rén"), c("d", "两人个 · liǎng rén ge")],
+      "b",
+      bi("အတိုင်းအတာစကားလုံးရှေ့တွင် 两 ကို သုံးသည်။", "Use 两 before a measure word."),
+    ),
+  ],
+};

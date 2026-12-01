@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day11: Lesson = {
+  day: 11,
+  slug: "health",
+  title: bi("ကျန်းမာရေးနှင့် အရေးပေါ်", "Health & Emergencies"),
+  subtitle: bi("နေမကောင်းသည့်အခါ အကူအညီတောင်းခြင်း", "Describe symptoms and ask for help"),
+  icon: "HeartPulse",
+  estimatedMinutes: 18,
+  objective: bi(
+    "နေမကောင်းကြောင်း ပြောနိုင်ပြီး ရောဂါလက္ခဏာများကို ဖော်ပြကာ အရေးပေါ်အကူအညီ တောင်းနိုင်လာမည်။",
+    "Say you are sick, describe symptoms, and call for emergency help.",
+  ),
+  vocabulary: [
+    v("d11-v01", "医院", "yīyuàn", "ဆေးရုံ", "ယီယွမ်း", "hospital", "noun"),
+    v("d11-v02", "医生", "yīshēng", "ဆရာဝန်", "ယီရှိန်း", "doctor", "noun"),
+    v("d11-v03", "生病", "shēngbìng", "နေမကောင်းဖြစ်သည်", "ရှိန်ပင်း", "to be sick", "verb"),
+    v("d11-v04", "头疼", "tóuténg", "ခေါင်းကိုက်သည်", "ထိုထိန်း", "headache", "verb"),
+    v("d11-v05", "发烧", "fāshāo", "အဖျားတက်သည်", "ဖာရှောင်", "fever", "verb"),
+    v("d11-v06", "感冒", "gǎnmào", "အအေးမိသည်", "ကန်မောင်", "to catch a cold", "verb"),
+    v("d11-v07", "药", "yào", "ဆေး", "ယောင်", "medicine", "noun"),
+    v("d11-v08", "帮助", "bāngzhù", "အကူအညီ", "ပန်ဂျူ", "help", "noun"),
+    v("d11-v09", "救命", "jiùmìng", "အကယ်ဒို! (ကယ်ပါ)", "ကျိုမင်း", "help! (emergency)", "phrase"),
+    v("d11-v10", "危险", "wēixiǎn", "အန္တရာယ်", "ဝေ့ရှန်", "danger", "noun"),
+    v("d11-v11", "警察", "jǐngchá", "ရဲ", "ကျင်းချာ", "police", "noun"),
+    v("d11-v12", "打电话", "dǎ diànhuà", "ဖုန်းဆက်သည်", "ဒါ ဒျန်ဟွာ", "to make a phone call", "verb"),
+  ],
+  grammar: [
+    grammar(
+      "နာကျင်မှုဖော်ပြခြင်း",
+      "Describing pain",
+      "ခန္ဓာကိုယ်အစိတ်အပိုင်း + 疼 (téng) ဖြင့် “နာတယ်/ကိုက်တယ်” ဟု ပြောသည်။ ဥပမာ 我头疼 = ကျွန်တော် ခေါင်းကိုက်တယ်။",
+      "Use body part + 疼 (téng) to say something hurts. Example: 我头疼 = I have a headache.",
+      "[body part] + 疼",
+      [
+        { hanzi: "我头疼。", pinyin: "Wǒ tóuténg.", my: "ကျွန်တော် ခေါင်းကိုက်တယ်။", en: "I have a headache." },
+        { hanzi: "我肚子疼。", pinyin: "Wǒ dùzi téng.", my: "ကျွန်တော့် ဗိုက်နာတယ်။", en: "My stomach hurts." },
+      ],
+    ),
+    grammar(
+      "အကူအညီတောင်းခြင်း",
+      "Asking for help",
+      "“ကျွန်တော် အကူအညီ လိုတယ်” = 我需要帮助။ အရေးပေါ်အခြေအနေတွင် 救命！ (ကယ်ပါ!) ကို ကျယ်စွာ ပြောပါ။ ရဲကို ဆက်ရန် 打电话给警察 ကို သုံးနိုင်သည်။",
+      "“I need help” = 我需要帮助. In an emergency, shout 救命！ (help!). To call the police, use 打电话给警察.",
+      "我需要 + [noun] / 打电话给 + [person]",
+      [
+        { hanzi: "我需要帮助。", pinyin: "Wǒ xūyào bāngzhù.", my: "ကျွန်တော် အကူအညီ လိုတယ်။", en: "I need help." },
+        { hanzi: "请打电话给医生。", pinyin: "Qǐng dǎ diànhuà gěi yīshēng.", my: "ကျေးဇူးပြု၍ ဆရာဝန်ကို ဖုန်းဆက်ပါ။", en: "Please call a doctor." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ဆေးဆိုင်တွင်", "At the pharmacy"),
+    setting: bi("ဆေးဆိုင်တွင် ဝယ်သူနှင့် ဆေးဆရာ", "A customer talks to a pharmacist"),
+    lines: [
+      line("ဝယ်သူ", "Customer", "你好，我生病了。", "Nǐ hǎo, wǒ shēngbìng le.", "မင်္ဂလာပါ၊ ကျွန်တော် နေမကောင်းဘူး။", "Hello, I am sick."),
+      line("ဆေးဆရာ", "Pharmacist", "你怎么了？", "Nǐ zěnme le?", "ဘယ်လိုဖြစ်တာလဲ?", "What's wrong?"),
+      line("ဝယ်သူ", "Customer", "我头疼，还发烧。", "Wǒ tóuténg, hái fāshāo.", "ခေါင်းကိုက်တယ်၊ အဖျားလည်း တက်တယ်။", "I have a headache and a fever."),
+      line("ဆေးဆရာ", "Pharmacist", "你感冒了。这是药。", "Nǐ gǎnmào le. Zhè shì yào.", "မင်း အအေးမိတယ်။ ဒါ ဆေးပါ။", "You have a cold. This is medicine."),
+      line("ဝယ်သူ", "Customer", "一天吃几次？", "Yì tiān chī jǐ cì?", "တစ်နေ့ ဘယ်နှစ်ခါ သောက်ရမလဲ?", "How many times a day do I take it?"),
+      line("ဆေးဆရာ", "Pharmacist", "一天三次。多喝水。", "Yì tiān sān cì. Duō hē shuǐ.", "တစ်နေ့ သုံးခါ။ ရေ များများသောက်ပါ။", "Three times a day. Drink more water."),
+      line("ဝယ်သူ", "Customer", "谢谢！如果严重，我去医院。", "Xièxie! Rúguǒ yánzhòng, wǒ qù yīyuàn.", "ကျေးဇူးတင်ပါတယ်! ပြင်းထန်ရင် ဆေးရုံသွားမယ်။", "Thank you! If it gets serious, I'll go to the hospital."),
+    ],
+  },
+  flashcards: ["d11-v01", "d11-v02", "d11-v03", "d11-v04", "d11-v05", "d11-v06", "d11-v07", "d11-v08", "d11-v09", "d11-v10", "d11-v11", "d11-v12"],
+  quiz: [
+    mc(
+      "d11-q1",
+      bi("“ခေါင်းကိုက်တယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “I have a headache”?"),
+      [c("a", "我发烧 · Wǒ fāshāo"), c("b", "我头疼 · Wǒ tóuténg"), c("c", "我感冒 · Wǒ gǎnmào"), c("d", "我生病 · Wǒ shēngbìng")],
+      "b",
+      bi("头疼 (tóuténg) = ခေါင်းကိုက်သည်။", "头疼 means headache."),
+    ),
+    mc(
+      "d11-q2",
+      bi("“ဆေးရုံ” ကို ဘယ်စကားလုံးက ဆိုလဲ?", "Which word means hospital?"),
+      [c("a", "医生 · doctor"), c("b", "药 · medicine"), c("c", "医院 · hospital"), c("d", "警察 · police")],
+      "c",
+      bi("医院 (yīyuàn) = ဆေးရုံ။", "医院 means hospital."),
+    ),
+    listen(
+      "d11-q3",
+      "救命",
+      listenPrompt,
+      [c("a", "ကျေးဇူးတင်ပါတယ် · thank you"), c("b", "ကယ်ပါ! · help!"), c("c", "နှုတ်ဆက်ပါတယ် · goodbye"), c("d", "တောင်းပန်ပါတယ် · sorry")],
+      "b",
+      bi("救命 (jiùmìng) = ကယ်ပါ။", "救命 means help!"),
+    ),
+    match(
+      "d11-q4",
+      bi("“发烧” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 发烧?"),
+      [c("a", "အဖျားတက်သည် · fever"), c("b", "အအေးမိသည် · catch a cold"), c("c", "ခေါင်းကိုက်သည် · headache"), c("d", "ဗိုက်နာသည် · stomach ache")],
+      "a",
+      bi("发烧 = အဖျားတက်သည်။", "发烧 means fever."),
+    ),
+    mc(
+      "d11-q5",
+      bi("အရေးပေါ်အခြေအနေတွင် ဘယ်စကားလုံးကို ကျယ်စွာပြောလဲ?", "Which word do you shout in an emergency?"),
+      [c("a", "好吃 · tasty"), c("b", "多少钱 · how much"), c("c", "救命 · help!"), c("d", "再见 · goodbye")],
+      "c",
+      bi("救命 = ကယ်ပါ။", "救命 means help!"),
+    ),
+  ],
+};

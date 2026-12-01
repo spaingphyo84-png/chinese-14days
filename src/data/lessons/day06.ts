@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day06: Lesson = {
+  day: 6,
+  slug: "shopping",
+  title: bi("ဈေးဝယ်ခြင်းနှင့် ဈေးလျှော့ခြင်း", "Shopping & Bargaining"),
+  subtitle: bi("ဈေးနှုန်းနှိုင်းယှဉ်ခြင်းနှင့် ယဉ်ကျေးစွာ ဈေးလျှော့ခြင်း", "Compare prices and bargain politely"),
+  icon: "ShoppingBag",
+  estimatedMinutes: 18,
+  objective: bi(
+    "ဈေးတွင် ပစ္စည်းဝယ်ခြင်း၊ ဈေးနှုန်းနှိုင်းယှဉ်ခြင်းနှင့် ယဉ်ကျေးစွာ ဈေးလျှော့တောင်းခြင်းတို့ကို လုပ်နိုင်လာမည်။",
+    "Buy items at a market, compare prices, and bargain politely.",
+  ),
+  vocabulary: [
+    v("d06-v01", "买", "mǎi", "ဝယ်သည်", "မိုင်", "to buy", "verb"),
+    v("d06-v02", "卖", "mài", "ရောင်းသည်", "မိုင်", "to sell", "verb"),
+    v("d06-v03", "商店", "shāngdiàn", "ဆိုင်", "ရှန်ဒျန်", "shop", "noun"),
+    v("d06-v04", "市场", "shìchǎng", "ဈေး", "ရှီချောင်", "market", "noun"),
+    v("d06-v05", "便宜", "piányi", "ဈေးချိုသည်", "ဖျန်းယီ", "cheap", "adjective"),
+    v("d06-v06", "贵", "guì", "ဈေးကြီးသည်", "ကွေ", "expensive", "adjective"),
+    v("d06-v07", "太贵了", "tài guì le", "အရမ်းဈေးကြီးတယ်", "ထိုင်းကွေလာ", "too expensive", "phrase"),
+    v("d06-v08", "可以便宜一点吗", "kěyǐ piányi yìdiǎn ma", "နည်းနည်းလျှော့လို့ရလား", "ခားယီ ဖျန်းယီ ယီဒျန် မာ", "can you make it cheaper?", "phrase"),
+    v("d06-v09", "这个", "zhège", "ဒီဟာ", "ဂျာကာ", "this one", "pronoun"),
+    v("d06-v10", "那个", "nàge", "ဟိုဟာ", "နာကာ", "that one", "pronoun"),
+    v("d06-v11", "衣服", "yīfu", "အဝတ်အစား", "ယီဖူ", "clothes", "noun"),
+    v("d06-v12", "鞋子", "xiézi", "ဖိနပ်", "ရှဲ့ဇီ", "shoes", "noun"),
+  ],
+  grammar: [
+    grammar(
+      "“အရမ်း…တယ်” ပြောခြင်း",
+      "Saying “too…”",
+      "“အရမ်းဈေးကြီးတယ်” ဟု ပြောရန် 太 + နာမဝိသေသန + 了 ကို သုံးသည်။ 太贵了 (tài guì le) = အရမ်းဈေးကြီးတယ်။",
+      "Use 太 + adjective + 了 to say “too…”. 太贵了 = too expensive.",
+      "太 + [adjective] + 了",
+      [
+        { hanzi: "太贵了！", pinyin: "Tài guì le!", my: "အရမ်းဈေးကြီးတယ်!", en: "Too expensive!" },
+        { hanzi: "这个太便宜了。", pinyin: "Zhège tài piányi le.", my: "ဒီဟာ အရမ်းဈေးချိုတယ်။", en: "This is too cheap." },
+      ],
+    ),
+    grammar(
+      "ယဉ်ကျေးစွာ တောင်းဆိုခြင်း",
+      "Polite requests",
+      "“可以 … လို့ရလား?” ဟု မေးရန် 可以 + ကြိယာစု + 吗？ ကို သုံးသည်။ ဈေးလျှော့တောင်းရာတွင် 可以便宜一点吗？ ကို သုံးသည်။",
+      "Ask “can you…?” with 可以 + verb phrase + 吗？ To bargain, use 可以便宜一点吗？",
+      "可以 + [verb phrase] + 吗？",
+      [
+        { hanzi: "可以便宜一点吗？", pinyin: "Kěyǐ piányi yìdiǎn ma?", my: "နည်းနည်းလျှော့လို့ ရလား?", en: "Can you make it a little cheaper?" },
+        { hanzi: "可以试一下吗？", pinyin: "Kěyǐ shì yíxià ma?", my: "စမ်းကြည့်လို့ ရလား?", en: "Can I try it?" },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ဈေးတွင် ဈေးဆစ်ခြင်း", "Bargaining at the market"),
+    setting: bi("အဝတ်အစားနှင့် ဖိနပ်ဆိုင်", "A clothes and shoe stall"),
+    lines: [
+      line("ဝယ်သူ", "Customer", "老板，这个多少钱？", "Lǎobǎn, zhège duōshao qián?", "ဆိုင်ရှင်၊ ဒီဟာ ဘယ်လောက်လဲ?", "Shopkeeper, how much is this?"),
+      line("ဈေးသည်", "Seller", "这个一百块。", "Zhège yì bǎi kuài.", "ဒီဟာ တစ်ရာယွမ်ပါ။", "This one is one hundred yuan."),
+      line("ဝယ်သူ", "Customer", "太贵了！可以便宜一点吗？", "Tài guì le! Kěyǐ piányi yìdiǎn ma?", "အရမ်းဈေးကြီးတယ်! နည်းနည်းလျှော့လို့ရလား?", "Too expensive! Can you make it cheaper?"),
+      line("ဈေးသည်", "Seller", "八十块，怎么样？", "Bāshí kuài, zěnmeyàng?", "ရှစ်ဆယ်ယွမ်က ဘယ်လိုလဲ?", "Eighty yuan, how about that?"),
+      line("ဝယ်သူ", "Customer", "七十块可以吗？", "Qīshí kuài kěyǐ ma?", "ခုနစ်ဆယ်ယွမ် ရလား?", "Can it be seventy yuan?"),
+      line("ဈေးသည်", "Seller", "好，给你。", "Hǎo, gěi nǐ.", "ကောင်းပြီ၊ ဒီမှာ။", "Okay, here you go."),
+      line("ဝယ်သူ", "Customer", "谢谢！我还想买鞋子。", "Xièxie! Wǒ hái xiǎng mǎi xiézi.", "ကျေးဇူးတင်ပါတယ်! ဖိနပ်လည်း ဝယ်ချင်သေးတယ်။", "Thanks! I also want to buy shoes."),
+    ],
+  },
+  flashcards: ["d06-v01", "d06-v02", "d06-v03", "d06-v04", "d06-v05", "d06-v06", "d06-v07", "d06-v08", "d06-v09", "d06-v10", "d06-v11", "d06-v12"],
+  quiz: [
+    mc(
+      "d06-q1",
+      bi("“贵” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 贵 mean?"),
+      [c("a", "ဈေးချိုတယ် · cheap"), c("b", "ဈေးကြီးတယ် · expensive"), c("c", "အရသာရှိတယ် · tasty"), c("d", "ပူတယ် · hot")],
+      "b",
+      bi("贵 (guì) = ဈေးကြီးတယ်။", "贵 means expensive."),
+    ),
+    mc(
+      "d06-q2",
+      bi("“太贵了” ကို ဘယ်လိုအဓိပ္ပာယ်ဖွင့်လဲ?", "What does 太贵了 mean?"),
+      [c("a", "အရမ်းဈေးချိုတယ် · too cheap"), c("b", "အရမ်းဈေးကြီးတယ် · too expensive"), c("c", "အရမ်းကောင်းတယ် · very good"), c("d", "အရမ်းကြီးတယ် · too big")],
+      "b",
+      bi("太 + 贵 + 了 = အရမ်းဈေးကြီးတယ်။", "太 + 贵 + 了 means too expensive."),
+    ),
+    listen(
+      "d06-q3",
+      "可以便宜一点吗",
+      listenPrompt,
+      [c("a", "နည်းနည်းလျှော့လို့ရလား · Can you make it cheaper?"), c("b", "ဘယ်လောက်လဲ · How much is it?"), c("c", "ဒါကို ဝယ်မယ် · I'll buy this"), c("d", "အခြားတစ်ခု ရှိလား · Do you have another?")],
+      "a",
+      bi("可以便宜一点吗 = နည်းနည်းလျှော့လို့ ရလား။", "可以便宜一点吗 means can you make it cheaper?"),
+    ),
+    match(
+      "d06-q4",
+      bi("“衣服” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 衣服?"),
+      [c("a", "ဖိနပ် · shoes"), c("b", "အဝတ်အစား · clothes"), c("c", "ဈေး · market"), c("d", "ဆိုင် · shop")],
+      "b",
+      bi("衣服 = အဝတ်အစား။", "衣服 means clothes."),
+    ),
+    mc(
+      "d06-q5",
+      bi("“ဒီဟာ” ကို ဘယ်လိုပြောလဲ?", "How do you say this one?"),
+      [c("a", "那个 · nàge"), c("b", "这个 · zhège"), c("c", "哪个 · nǎge"), c("d", "什么 · shénme")],
+      "b",
+      bi("这个 (zhège) = ဒီဟာ။", "这个 means this one."),
+    ),
+  ],
+};

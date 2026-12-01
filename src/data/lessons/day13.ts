@@ -1,0 +1,105 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day13: Lesson = {
+  day: 13,
+  slug: "work-hobbies",
+  title: bi("အလုပ်၊ ပညာရေးနှင့် ဝါသနာ", "Work, Study & Hobbies"),
+  subtitle: bi("အလုပ်နှင့် အားလပ်ချိန် ဝါသနာများအကြောင်း", "Talk about your job, studies, and hobbies"),
+  icon: "Briefcase",
+  estimatedMinutes: 17,
+  objective: bi(
+    "မိမိ၏ အလုပ် သို့မဟုတ် ပညာရေးနှင့် အားလပ်ချိန် ဝါသနာများကို ပြောပြနိုင်လာမည်။",
+    "Talk about your job or studies and your free-time hobbies.",
+  ),
+  vocabulary: [
+    v("d13-v01", "工作", "gōngzuò", "အလုပ်", "ကုံဇွော", "work / job", "noun"),
+    v("d13-v02", "公司", "gōngsī", "ကုမ္ပဏီ", "ကုံစီ", "company", "noun"),
+    v("d13-v03", "学校", "xuéxiào", "ကျောင်း", "ရှဲ့ရှောင်", "school", "noun"),
+    v("d13-v04", "爱好", "àihào", "ဝါသနာ", "အိုင်ဟောင်", "hobby", "noun"),
+    v("d13-v05", "喜欢", "xǐhuan", "ကြိုက်သည် / နှစ်သက်သည်", "ရှီဟွန်", "to like", "verb"),
+    v("d13-v06", "音乐", "yīnyuè", "ဂီတ", "ယင်းယွဲ", "music", "noun"),
+    v("d13-v07", "电影", "diànyǐng", "ရုပ်ရှင်", "ဒျန်ယင်း", "movie", "noun"),
+    v("d13-v08", "运动", "yùndòng", "အားကစား", "ယွန်ဒုံ", "sports / exercise", "noun"),
+    v("d13-v09", "读书", "dúshū", "စာဖတ်သည်", "ဒူရှူ", "to read", "verb"),
+    v("d13-v10", "篮球", "lánqiú", "ဘတ်စကတ်ဘော", "လန်ချို", "basketball", "noun"),
+    v("d13-v11", "唱歌", "chànggē", "သီချင်းဆိုသည်", "ချန်ကာ", "to sing", "verb"),
+    v("d13-v12", "跳舞", "tiàowǔ", "ကခုန်သည်", "ထျောဝူ", "to dance", "verb"),
+  ],
+  grammar: [
+    grammar(
+      "အလုပ်လုပ်သည့်နေရာ",
+      "Where you work",
+      "“ကျွန်တော် ကုမ္ပဏီတစ်ခုမှာ အလုပ်လုပ်တယ်” ဟု ပြောရန် 我在 + နေရာ + 工作 ကို သုံးသည်။ ပညာရေးအတွက် 我在 + နေရာ + 学习 ကို သုံးသည်။",
+      "Say “I work at…” with 我在 + place + 工作. For study, use 我在 + place + 学习.",
+      "我在 + [place] + 工作 / 学习",
+      [
+        { hanzi: "我在公司工作。", pinyin: "Wǒ zài gōngsī gōngzuò.", my: "ကျွန်တော် ကုမ္ပဏီမှာ အလုပ်လုပ်တယ်။", en: "I work at a company." },
+        { hanzi: "我在学校学习中文。", pinyin: "Wǒ zài xuéxiào xuéxí Zhōngwén.", my: "ကျွန်တော် ကျောင်းမှာ တရုတ်စကား သင်တယ်။", en: "I study Chinese at school." },
+      ],
+    ),
+    grammar(
+      "ဝါသနာပြောခြင်း",
+      "Talking about hobbies",
+      "“ကျွန်တော် … ကြိုက်တယ်” ဟု ပြောရန် 我喜欢 + ကြိယာ/နာမ် ကို သုံးသည်။ 我喜欢看电影 = ကျွန်တော် ရုပ်ရှင်ကြည့်ရတာ ကြိုက်တယ်။",
+      "Say “I like…” with 我喜欢 + verb/noun. 我喜欢看电影 = I like watching movies.",
+      "我喜欢 + [activity]",
+      [
+        { hanzi: "我喜欢听音乐。", pinyin: "Wǒ xǐhuan tīng yīnyuè.", my: "ကျွန်တော် ဂီတနားထောင်ရတာ ကြိုက်တယ်။", en: "I like listening to music." },
+        { hanzi: "我喜欢打篮球。", pinyin: "Wǒ xǐhuan dǎ lánqiú.", my: "ကျွန်တော် ဘတ်စကတ်ဘော ကစားရတာ ကြိုက်တယ်။", en: "I like playing basketball." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("လုပ်ဖော်ကိုင်ဖက်အသစ်နှင့် စကားပြောခြင်း", "Small talk with a new colleague"),
+    setting: bi("ရုံးခန်းထဲတွင် အနားယူချိန်", "A break at the office"),
+    lines: [
+      line("မေ", "Mei", "你在这里工作吗？", "Nǐ zài zhèlǐ gōngzuò ma?", "မင်း ဒီမှာ အလုပ်လုပ်လား?", "Do you work here?"),
+      line("အောင်", "Aung", "是，我在这个公司工作。", "Shì, wǒ zài zhège gōngsī gōngzuò.", "ဟုတ်တယ်၊ ကျွန်တော် ဒီကုမ္ပဏီမှာ အလုပ်လုပ်တယ်။", "Yes, I work at this company."),
+      line("မေ", "Mei", "你的爱好是什么？", "Nǐ de àihào shì shénme?", "မင်းရဲ့ ဝါသနာက ဘာလဲ?", "What is your hobby?"),
+      line("အောင်", "Aung", "我喜欢听音乐和打篮球。你呢？", "Wǒ xǐhuan tīng yīnyuè hé dǎ lánqiú. Nǐ ne?", "ကျွန်တော် ဂီတနားထောင်ရတာနဲ့ ဘတ်စကတ်ဘော ကစားရတာ ကြိုက်တယ်။ မင်းရော?", "I like listening to music and playing basketball. And you?"),
+      line("မေ", "Mei", "我喜欢看电影，也喜欢看书。", "Wǒ xǐhuan kàn diànyǐng, yě xǐhuan kàn shū.", "ကျွန်မ ရုပ်ရှင်ကြည့်ရတာနဲ့ စာဖတ်ရတာ ကြိုက်တယ်။", "I like watching movies and reading."),
+      line("အောင်", "Aung", "周末我们一起看电影，好吗？", "Zhōumò wǒmen yìqǐ kàn diànyǐng, hǎo ma?", "အားလပ်ရက် အတူတူ ရုပ်ရှင်ကြည့်ကြမလား?", "Shall we watch a movie together this weekend?"),
+      line("မေ", "Mei", "好啊！我很喜欢。", "Hǎo a! Wǒ hěn xǐhuan.", "ကောင်းတယ်! ကျွန်မ အရမ်းကြိုက်တယ်။", "Sure! I'd love to."),
+    ],
+  },
+  flashcards: ["d13-v01", "d13-v02", "d13-v03", "d13-v04", "d13-v05", "d13-v06", "d13-v07", "d13-v08", "d13-v09", "d13-v10", "d13-v11", "d13-v12"],
+  quiz: [
+    mc(
+      "d13-q1",
+      bi("“ဝါသနာ” ကို ဘယ်စကားလုံးက ဆိုလဲ?", "Which word means hobby?"),
+      [c("a", "工作 · work"), c("b", "爱好 · hobby"), c("c", "学校 · school"), c("d", "电影 · movie")],
+      "b",
+      bi("爱好 (àihào) = ဝါသနာ။", "爱好 means hobby."),
+    ),
+    mc(
+      "d13-q2",
+      bi("“ကျွန်တော် ကုမ္ပဏီမှာ အလုပ်လုပ်တယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “I work at a company”?"),
+      [c("a", "我在公司工作 · Wǒ zài gōngsī gōngzuò"), c("b", "我公司在工作 · Wǒ gōngsī zài gōngzuò"), c("c", "工作我在公司 · Gōngzuò wǒ zài gōngsī"), c("d", "我在工作公司 · Wǒ zài gōngzuò gōngsī")],
+      "a",
+      bi("我在 + နေရာ + 工作။", "我在 + place + 工作."),
+    ),
+    listen(
+      "d13-q3",
+      "篮球",
+      listenPrompt,
+      [c("a", "ဘောလုံး · football"), c("b", "ဘတ်စကတ်ဘော · basketball"), c("c", "ဂီတ · music"), c("d", "ရုပ်ရှင် · movie")],
+      "b",
+      bi("篮球 (lánqiú) = ဘတ်စကတ်ဘော။", "篮球 means basketball."),
+    ),
+    match(
+      "d13-q4",
+      bi("“喜欢” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 喜欢?"),
+      [c("a", "ကြိုက်သည် · to like"), c("b", "အလုပ်လုပ်သည် · to work"), c("c", "သင်ယူသည် · to study"), c("d", "ကခုန်သည် · to dance")],
+      "a",
+      bi("喜欢 = ကြိုက်သည်။", "喜欢 means to like."),
+    ),
+    mc(
+      "d13-q5",
+      bi("“ကျွန်တော် ဂီတနားထောင်ရတာ ကြိုက်တယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “I like listening to music”?"),
+      [c("a", "我喜欢听音乐 · Wǒ xǐhuan tīng yīnyuè"), c("b", "我音乐听喜欢 · Wǒ yīnyuè tīng xǐhuan"), c("c", "我听音乐喜欢 · Wǒ tīng yīnyuè xǐhuan"), c("d", "喜欢我听音乐 · Xǐhuan wǒ tīng yīnyuè")],
+      "a",
+      bi("我喜欢 + လုပ်ဆောင်ချက်။", "我喜欢 + activity."),
+    ),
+  ],
+};

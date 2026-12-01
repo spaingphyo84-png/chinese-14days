@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day10: Lesson = {
+  day: 10,
+  slug: "weather",
+  title: bi("ရာသီဥတုနှင့် ရာသီများ", "Weather & Seasons"),
+  subtitle: bi("ရာသီဥတုအကြောင်း စကားပြောခြင်း", "Make small talk about the weather"),
+  icon: "CloudSun",
+  estimatedMinutes: 16,
+  objective: bi(
+    "ရာသီဥတုနှင့် ရာသီများကို ဖော်ပြနိုင်ပြီး ရာသီဥတုအကြောင်း စကားပြောနိုင်လာမည်။",
+    "Describe weather and seasons, and make small talk about them.",
+  ),
+  vocabulary: [
+    v("d10-v01", "天气", "tiānqì", "ရာသီဥတု", "ထျန်ချီ", "weather", "noun"),
+    v("d10-v02", "热", "rè", "ပူသည်", "ရာ", "hot", "adjective"),
+    v("d10-v03", "冷", "lěng", "အေးသည် / ချမ်းသည်", "လိန်း", "cold", "adjective"),
+    v("d10-v04", "下雨", "xià yǔ", "မိုးရွာသည်", "ရှာ ယူ", "to rain", "verb"),
+    v("d10-v05", "晴天", "qíngtiān", "နေသာသောနေ့", "ချင်းထျန်", "sunny day", "noun"),
+    v("d10-v06", "风", "fēng", "လေ", "ဖိန်း", "wind", "noun"),
+    v("d10-v07", "太阳", "tàiyáng", "နေမင်း", "ထိုင်းယန်", "sun", "noun"),
+    v("d10-v08", "多云", "duōyún", "တိမ်ထူသည်", "ဒွါယွန်း", "cloudy", "adjective"),
+    v("d10-v09", "季节", "jìjié", "ရာသီ", "ကျီကျဲ့", "season", "noun"),
+    v("d10-v10", "春天", "chūntiān", "နွေဦး", "ချွန်ထျန်", "spring", "noun"),
+    v("d10-v11", "夏天", "xiàtiān", "နွေရာသီ", "ရှာထျန်", "summer", "noun"),
+    v("d10-v12", "秋天", "qiūtiān", "ဆောင်းဦး", "ချျိုထျန်", "autumn", "noun"),
+    v("d10-v13", "冬天", "dōngtiān", "ဆောင်းရာသီ", "ဒုံထျန်", "winter", "noun"),
+  ],
+  grammar: [
+    grammar(
+      "ရာသီဥတုဖော်ပြခြင်း",
+      "Describing the weather",
+      "“ဒီနေ့ ရာသီဥတု … တယ်” ဟု ပြောရန် 今天天气 + နာမဝိသေသန ကို သုံးသည်။ ဥပမာ 今天天气很热 = ဒီနေ့ ရာသီဥတု အရမ်းပူတယ်။",
+      "Say “Today the weather is…” with 今天天气 + adjective. Example: 今天天气很热 = Today the weather is very hot.",
+      "今天天气 + [adjective]",
+      [
+        { hanzi: "今天天气很热。", pinyin: "Jīntiān tiānqì hěn rè.", my: "ဒီနေ့ ရာသီဥတု အရမ်းပူတယ်။", en: "The weather is very hot today." },
+        { hanzi: "今天天气很冷。", pinyin: "Jīntiān tiānqì hěn lěng.", my: "ဒီနေ့ ရာသီဥတု အရမ်းအေးတယ်။", en: "The weather is very cold today." },
+      ],
+    ),
+    grammar(
+      "ပြောင်းလဲမှုကို ဖော်ပြခြင်း",
+      "Showing a change with 了",
+      "“မိုးရွာတယ်” ဟု ပြောရန် 下雨 ကို သုံးသည်။ မိုးစရွာလာသည့် အခြေအနေကို 下雨了 ဖြင့် ဖော်ပြသည်။",
+      "Use 下雨 for “it rains”. Add 了 to show it has started: 下雨了 (it's raining now).",
+      "[verb] + 了",
+      [
+        { hanzi: "下雨了！", pinyin: "Xià yǔ le!", my: "မိုးရွာလာပြီ!", en: "It's raining!" },
+        { hanzi: "天冷了。", pinyin: "Tiān lěng le.", my: "အအေးဓာတ် စဝင်လာပြီ။", en: "It has become cold." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("အပြင်မထွက်မီ ရာသီဥတုအကြောင်း", "Chatting about the weather before going out"),
+    setting: bi("အိမ်တွင်း၌ သူငယ်ချင်းနှစ်ဦး", "Two friends indoors"),
+    lines: [
+      line("မေ", "Mei", "今天天气怎么样？", "Jīntiān tiānqì zěnmeyàng?", "ဒီနေ့ ရာသီဥတု ဘယ်လိုလဲ?", "How is the weather today?"),
+      line("အောင်", "Aung", "今天天气很热。", "Jīntiān tiānqì hěn rè.", "ဒီနေ့ ရာသီဥတု အရမ်းပူတယ်။", "The weather is very hot today."),
+      line("မေ", "Mei", "现在是夏天吗？", "Xiànzài shì xiàtiān ma?", "အခု နွေရာသီလား?", "Is it summer now?"),
+      line("အောင်", "Aung", "是，现在是夏天。下午会下雨。", "Shì, xiànzài shì xiàtiān. Xiàwǔ huì xià yǔ.", "ဟုတ်တယ်၊ အခု နွေရာသီ။ နေ့လယ်ခင်းမှာ မိုးရွာမယ်။", "Yes, it's summer now. It will rain this afternoon."),
+      line("မေ", "Mei", "下雨了！我们不出去了。", "Xià yǔ le! Wǒmen bù chūqù le.", "မိုးရွာလာပြီ! ငါတို့ အပြင်မထွက်တော့ဘူး။", "It's raining! Let's not go out."),
+      line("အောင်", "Aung", "好，我们在家喝咖啡。", "Hǎo, wǒmen zài jiā hē kāfēi.", "ကောင်းပြီ၊ ငါတို့ အိမ်မှာ ကော်ဖီသောက်မယ်။", "Okay, let's drink coffee at home."),
+      line("မေ", "Mei", "冬天这里很冷，但是我喜欢冬天。", "Dōngtiān zhèlǐ hěn lěng, dànshì wǒ xǐhuan dōngtiān.", "ဆောင်းရာသီ ဒီမှာ အရမ်းအေးတယ်၊ ဒါပေမယ့် ကျွန်မ ဆောင်းရာသီကို ကြိုက်တယ်။", "Winter is very cold here, but I like winter."),
+    ],
+  },
+  flashcards: ["d10-v01", "d10-v02", "d10-v03", "d10-v04", "d10-v05", "d10-v06", "d10-v08", "d10-v09", "d10-v10", "d10-v11", "d10-v12", "d10-v13"],
+  quiz: [
+    mc(
+      "d10-q1",
+      bi("“အရမ်းပူတယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “very hot”?"),
+      [c("a", "很冷 · hěn lěng"), c("b", "很热 · hěn rè"), c("c", "很贵 · hěn guì"), c("d", "很好 · hěn hǎo")],
+      "b",
+      bi("热 (rè) = ပူသည်။", "热 means hot."),
+    ),
+    mc(
+      "d10-q2",
+      bi("“下雨了” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 下雨了 mean?"),
+      [c("a", "မိုးရွာလာပြီ · It's raining"), c("b", "နေသာတယ် · It's sunny"), c("c", "လေတိုက်တယ် · It's windy"), c("d", "ချမ်းတယ် · It's cold")],
+      "a",
+      bi("下雨 = မိုးရွာသည်; 了 = ဖြစ်ပျက်နေပြီ။", "下雨 means rain; 了 shows it is happening now."),
+    ),
+    listen(
+      "d10-q3",
+      "夏天",
+      listenPrompt,
+      [c("a", "နွေဦး · spring"), c("b", "နွေရာသီ · summer"), c("c", "ဆောင်းဦး · autumn"), c("d", "ဆောင်းရာသီ · winter")],
+      "b",
+      bi("夏天 (xiàtiān) = နွေရာသီ။", "夏天 means summer."),
+    ),
+    match(
+      "d10-q4",
+      bi("“多云” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 多云?"),
+      [c("a", "နေသာတယ် · sunny"), c("b", "တိမ်ထူတယ် · cloudy"), c("c", "မိုးရွာတယ် · rainy"), c("d", "လေတိုက်တယ် · windy")],
+      "b",
+      bi("多云 = တိမ်ထူသည်။", "多云 means cloudy."),
+    ),
+    mc(
+      "d10-q5",
+      bi("“ဒီနေ့ ရာသီဥတု အရမ်းအေးတယ်” ကို ဘယ်လိုပြောလဲ?", "How do you say “The weather is very cold today”?"),
+      [c("a", "今天天气很热 · Jīntiān tiānqì hěn rè"), c("b", "今天天气很冷 · Jīntiān tiānqì hěn lěng"), c("c", "今天天气很好 · Jīntiān tiānqì hěn hǎo"), c("d", "今天天气很贵 · Jīntiān tiānqì hěn guì")],
+      "b",
+      bi("冷 (lěng) = အေးသည်။", "冷 means cold."),
+    ),
+  ],
+};

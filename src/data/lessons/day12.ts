@@ -1,0 +1,106 @@
+import type { Lesson } from "../../types";
+import { bi, c, grammar, line, listen, listenPrompt, match, mc, v } from "./helpers";
+
+export const day12: Lesson = {
+  day: 12,
+  slug: "travel",
+  title: bi("ခရီးသွားခြင်းနှင့် ဟိုတယ်", "Travel & Hotel"),
+  subtitle: bi("ဟိုတယ်အခန်းမှာယူခြင်းနှင့် ခရီးသွားအသုံးအဆောင်များ", "Book a room and handle travel essentials"),
+  icon: "Plane",
+  estimatedMinutes: 18,
+  objective: bi(
+    "ဟိုတယ်အခန်း မှာယူခြင်း၊ လေဆိပ်သုံး စကားများနှင့် ငွေလဲခြင်းတို့ကို လုပ်နိုင်လာမည်။",
+    "Book a hotel room, use airport phrases, and exchange money.",
+  ),
+  vocabulary: [
+    v("d12-v01", "酒店", "jiǔdiàn", "ဟိုတယ်", "ကျိုဒျန်", "hotel", "noun"),
+    v("d12-v02", "房间", "fángjiān", "အခန်း", "ဖန်ကျန်", "room", "noun"),
+    v("d12-v03", "预订", "yùdìng", "ကြိုတင်မှာယူသည်", "ယူဒင်း", "to reserve / book", "verb"),
+    v("d12-v04", "护照", "hùzhào", "ပတ်စပို့", "ဟူဂျောင်", "passport", "noun"),
+    v("d12-v05", "飞机", "fēijī", "လေယာဉ်", "ဖေ့ကျီ", "airplane", "noun"),
+    v("d12-v06", "机票", "jīpiào", "လေယာဉ်လက်မှတ်", "ကျီဖျောင်", "plane ticket", "noun"),
+    v("d12-v07", "行李", "xíngli", "အိတ်ဆွဲ / ပစ္စည်း", "ရှင်းလီ", "luggage", "noun"),
+    v("d12-v08", "换钱", "huàn qián", "ငွေလဲသည်", "ဟွန်းချန်", "to exchange money", "verb"),
+    v("d12-v09", "旅游", "lǚyóu", "ခရီးသွားသည်", "လျူယို", "to travel", "verb"),
+    v("d12-v10", "地图", "dìtú", "မြေပုံ", "ဒီထူ", "map", "noun"),
+    v("d12-v11", "厕所", "cèsuǒ", "အိမ်သာ", "ချားသွော", "toilet", "noun"),
+    v("d12-v12", "在哪儿", "zài nǎr", "ဘယ်မှာလဲ", "ဇိုင်း နာရ်", "where is it", "phrase"),
+  ],
+  grammar: [
+    grammar(
+      "ကြိုတင်မှာယူခြင်း",
+      "Making a reservation",
+      "“ကျွန်တော် အခန်းတစ်ခန်း ကြိုတင်မှာချင်တယ်” ဟု ပြောရန် 我要预订 + ပစ္စည်း ကို သုံးသည်။ ရက်အရေအတွက်ကို 几晚 (ဘယ်နှစ်ည) ဖြင့် မေးသည်။",
+      "Say “I want to book…” with 我要预订 + item. Ask the number of nights with 几晚.",
+      "我要预订 + [item]",
+      [
+        { hanzi: "我要预订一个房间。", pinyin: "Wǒ yào yùdìng yí ge fángjiān.", my: "ကျွန်တော် အခန်းတစ်ခန်း ကြိုတင်မှာချင်တယ်။", en: "I want to book a room." },
+        { hanzi: "我要预订两张机票。", pinyin: "Wǒ yào yùdìng liǎng zhāng jīpiào.", my: "ကျွန်တော် လေယာဉ်လက်မှတ် နှစ်စောင် ကြိုတင်မှာချင်တယ်။", en: "I want to book two plane tickets." },
+      ],
+    ),
+    grammar(
+      "နေရာမေးခြင်း",
+      "Asking where something is",
+      "နေရာတစ်ခု ဘယ်မှာရှိသည်ကို 在哪儿？ (zài nǎr?) ဖြင့် မေးသည်။ 厕所在这儿 (အိမ်သာက ဒီမှာ) ကဲ့သို့ ဖြေနိုင်သည်။",
+      "Ask where something is with 在哪儿？ Reply with 在这儿 / 在那儿 (here / there).",
+      "[place] + 在哪儿？",
+      [
+        { hanzi: "厕所在哪儿？", pinyin: "Cèsuǒ zài nǎr?", my: "အိမ်သာ ဘယ်မှာလဲ?", en: "Where is the toilet?" },
+        { hanzi: "酒店在火车站旁边。", pinyin: "Jiǔdiàn zài huǒchēzhàn pángbiān.", my: "ဟိုတယ်က ရထားဘူတာ ဘေးမှာ။", en: "The hotel is next to the train station." },
+      ],
+    ),
+  ],
+  dialogue: {
+    title: bi("ဟိုတယ်တွင် အခန်းဝင်ခြင်း", "Checking into a hotel"),
+    setting: bi("ဟိုတယ် ဧည့်ခံကောင်တာ", "The hotel reception desk"),
+    lines: [
+      line("ဧည့်သည်", "Guest", "你好，我要预订一个房间。", "Nǐ hǎo, wǒ yào yùdìng yí ge fángjiān.", "မင်္ဂလာပါ၊ ကျွန်တော် အခန်းတစ်ခန်း ကြိုတင်မှာချင်တယ်။", "Hello, I want to book a room."),
+      line("ဧည့်ခံ", "Receptionist", "好的。你住几晚？", "Hǎo de. Nǐ zhù jǐ wǎn?", "ကောင်းပါပြီ။ ဘယ်နှစ်ည နေမလဲ?", "Okay. How many nights will you stay?"),
+      line("ဧည့်သည်", "Guest", "两晚。多少钱一晚？", "Liǎng wǎn. Duōshao qián yì wǎn?", "နှစ်ညပါ။ တစ်ည ဘယ်လောက်လဲ?", "Two nights. How much per night?"),
+      line("ဧည့်ခံ", "Receptionist", "一晚两百块。", "Yì wǎn liǎng bǎi kuài.", "တစ်ည နှစ်ရာယွမ်ပါ။", "Two hundred yuan per night."),
+      line("ဧည့်သည်", "Guest", "好。这是我的护照。", "Hǎo. Zhè shì wǒ de hùzhào.", "ကောင်းပါပြီ။ ဒါ ကျွန်တော့်ပတ်စပို့ပါ။", "Okay. This is my passport."),
+      line("ဧည့်ခံ", "Receptionist", "谢谢。房间在三楼。", "Xièxie. Fángjiān zài sān lóu.", "ကျေးဇူးတင်ပါတယ်။ အခန်းက သုံးလွှာမှာ။", "Thank you. The room is on the third floor."),
+      line("ဧည့်သည်", "Guest", "请问，厕所在哪儿？", "Qǐngwèn, cèsuǒ zài nǎr?", "တစ်ခုမေးပါရစေ၊ အိမ်သာ ဘယ်မှာလဲ?", "Excuse me, where is the toilet?"),
+      line("ဧည့်ခံ", "Receptionist", "在右边。", "Zài yòubian.", "ညာဘက်မှာ။", "On the right."),
+    ],
+  },
+  flashcards: ["d12-v01", "d12-v02", "d12-v03", "d12-v04", "d12-v05", "d12-v06", "d12-v07", "d12-v08", "d12-v09", "d12-v10", "d12-v11", "d12-v12"],
+  quiz: [
+    mc(
+      "d12-q1",
+      bi("“ဟိုတယ်” ကို ဘယ်စကားလုံးက ဆိုလဲ?", "Which word means hotel?"),
+      [c("a", "房间 · room"), c("b", "酒店 · hotel"), c("c", "机场 · airport"), c("d", "地图 · map")],
+      "b",
+      bi("酒店 (jiǔdiàn) = ဟိုတယ်။", "酒店 means hotel."),
+    ),
+    mc(
+      "d12-q2",
+      bi("“我要预订一个房间” ဆိုတာ ဘာအဓိပ္ပာယ်လဲ?", "What does 我要预订一个房间 mean?"),
+      [c("a", "ကျွန်တော် အခန်းတစ်ခန်း ကြိုတင်မှာချင်တယ် · I want to book a room"), c("b", "ကျွန်တော် အခန်းထဲမှာ နေတယ် · I stay in the room"), c("c", "ကျွန်တော် ဟိုတယ်ကို ရှာတယ် · I look for the hotel"), c("d", "ကျွန်တော် ငွေလဲချင်တယ် · I want to exchange money")],
+      "a",
+      bi("预订 = ကြိုတင်မှာယူသည်။", "预订 means to reserve."),
+    ),
+    listen(
+      "d12-q3",
+      "护照",
+      listenPrompt,
+      [c("a", "လေယာဉ်လက်မှတ် · plane ticket"), c("b", "ပတ်စပို့ · passport"), c("c", "အိတ်ဆွဲ · luggage"), c("d", "မြေပုံ · map")],
+      "b",
+      bi("护照 (hùzhào) = ပတ်စပို့။", "护照 means passport."),
+    ),
+    match(
+      "d12-q4",
+      bi("“厕所” နှင့် ကိုက်ညီသော အဓိပ္ပာယ်က ဘယ်ဟာလဲ?", "Which meaning matches 厕所?"),
+      [c("a", "အခန်း · room"), c("b", "အိမ်သာ · toilet"), c("c", "ဆိုင် · shop"), c("d", "ဟိုတယ် · hotel")],
+      "b",
+      bi("厕所 = အိမ်သာ။", "厕所 means toilet."),
+    ),
+    mc(
+      "d12-q5",
+      bi("“အိမ်သာ ဘယ်မှာလဲ?” ကို ဘယ်လိုပြောလဲ?", "How do you ask where the toilet is?"),
+      [c("a", "厕所在哪儿？ · Cèsuǒ zài nǎr?"), c("b", "厕所多少钱？ · Cèsuǒ duōshao qián?"), c("c", "厕所几晚？ · Cèsuǒ jǐ wǎn?"), c("d", "厕所很好！ · Cèsuǒ hěn hǎo!")],
+      "a",
+      bi("在哪儿 = ဘယ်မှာ။", "在哪儿 means where."),
+    ),
+  ],
+};
