@@ -137,6 +137,7 @@ export const my: Dictionary = {
     correct: "မှန်သည်",
     incorrect: "မှားသည်",
     xp: "အတွေ့အကြုံ",
+    createdBy: "Siss Paing Phyoe (Su Mo Gyi) မှ ဖန်တီးသည်",
   },
   notFound: {
     title: "စာမျက်နှာ မတွေ့ပါ",

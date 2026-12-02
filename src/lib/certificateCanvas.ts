@@ -167,7 +167,15 @@ export function drawCertificate(
   ctx.fillText(
     "14-Day Mandarin Chinese Mastery · မြန်မာစကားပြောသူများအတွက် မန်ဒရင်း",
     WIDTH / 2,
-    1300,
+    1288,
+  );
+
+  ctx.fillStyle = "#6b635a";
+  ctx.font = "500 20px Inter, 'Noto Sans Myanmar', sans-serif";
+  ctx.fillText(
+    "Created by Siss Paing Phyoe (Su Mo Gyi)",
+    WIDTH / 2,
+    1328,
   );
 }
 

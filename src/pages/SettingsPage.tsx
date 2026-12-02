@@ -181,6 +181,7 @@ export function SettingsPage() {
         </div>
         <p className="text-sm text-muted">{dict.settings.aboutBody}</p>
         <p className="text-sm text-muted">{dict.settings.dataNote}</p>
+        <p className="text-xs text-muted">{dict.common.createdBy}</p>
         <p className="text-xs text-muted">
           {t(dict.settings.version, { version: APP_VERSION })}
         </p>

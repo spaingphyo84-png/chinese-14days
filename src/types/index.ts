@@ -220,6 +220,7 @@ export type Dictionary = {
     correct: string;
     incorrect: string;
     xp: string;
+    createdBy: string;
   };
   notFound: { title: string; body: string; back: string };
 };

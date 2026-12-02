@@ -6,12 +6,17 @@ export function Footer() {
   const { dict, t } = useLocale();
   return (
     <footer className="mt-16 border-t border-line py-8">
-      <div className="mx-auto flex max-w-content flex-col gap-3 px-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p className="inline-flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          {dict.settings.dataNote}
+      <div className="mx-auto max-w-content px-4 sm:px-6">
+        <div className="flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="inline-flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            {dict.settings.dataNote}
+          </p>
+          <p>{t(dict.settings.version, { version: APP_VERSION })}</p>
+        </div>
+        <p className="mt-4 text-center text-xs text-muted">
+          {dict.common.createdBy}
         </p>
-        <p>{t(dict.settings.version, { version: APP_VERSION })}</p>
       </div>
     </footer>
   );

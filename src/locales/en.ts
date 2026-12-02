@@ -137,6 +137,7 @@ export const en: Dictionary = {
     correct: "Correct",
     incorrect: "Incorrect",
     xp: "XP",
+    createdBy: "Created by Siss Paing Phyoe (Su Mo Gyi)",
   },
   notFound: {
     title: "Page not found",
